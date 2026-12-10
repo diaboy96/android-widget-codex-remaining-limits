@@ -259,25 +259,36 @@ private fun ThemePicker(current: ThemeMode, onSelect: (ThemeMode) -> Unit) {
     }
 }
 
-/** Bundled license texts (app, Codex App Server with its NOTICE, third-party summary). */
+/** Bundled license texts (app, Codex App Server with its NOTICE, third-party notices). */
 @Composable
 private fun LicensesDialog(onDismiss: () -> Unit) {
     val context = LocalContext.current
-    val text = remember {
-        listOf("THIRD_PARTY_NOTICES.md", "CODEX-NOTICE.txt", "APACHE-2.0.txt", "GPL-3.0.txt").joinToString("\n\n────────\n\n") { name ->
-            runCatching { context.assets.open("licenses/$name").bufferedReader().use { it.readText() } }.getOrDefault("")
+    var full by remember { mutableStateOf(false) }
+    val lines = remember(full) {
+        val names = if (full) {
+            listOf("CODEX-THIRD-PARTY-LICENSES.txt")
+        } else {
+            listOf("THIRD_PARTY_NOTICES.md", "CODEX-NOTICE.txt", "APACHE-2.0.txt", "GPL-3.0.txt")
+        }
+        names.flatMap { name ->
+            runCatching { context.assets.open("licenses/$name").bufferedReader().use { it.readLines() } }.getOrDefault(emptyList()) +
+                listOf("", "────────", "")
         }
     }
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.open_source_licenses)) },
+        title = { Text(stringResource(if (full) R.string.licenses_codex_dependencies else R.string.open_source_licenses)) },
         text = {
-            Text(
-                text,
-                style = MaterialTheme.typography.bodySmall,
-                modifier = Modifier.verticalScroll(rememberScrollState()),
-            )
+            // Lazy list: the full Codex dependency notices are ~40 000 lines.
+            androidx.compose.foundation.lazy.LazyColumn {
+                items(lines.size) { i -> Text(lines[i], style = MaterialTheme.typography.bodySmall) }
+            }
         },
         confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_close)) } },
+        dismissButton = {
+            TextButton(onClick = { full = !full }) {
+                Text(stringResource(if (full) R.string.open_source_licenses else R.string.licenses_codex_dependencies))
+            }
+        },
     )
 }

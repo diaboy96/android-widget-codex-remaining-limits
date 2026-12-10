@@ -77,6 +77,25 @@ The app signing key choice is permanent for the app; do it before the first uplo
 Publish the same `versionCode` on both channels. Never publish a higher version code on one
 channel than you intend to ship on the other, or the other channel cannot update.
 
+## First release (1.0.0) checklist
+
+1. Back up `~/.config/codexusage-signing/` (both `.p12` files and `upload_certificate.pem`) and
+   both passwords to two offline places.
+2. Before the first upload, regenerate the Codex notices if the Codex version changed
+   (`scripts/licenses/generate-codex-notices.sh`) and rebuild.
+3. Play Console: create the app (free, app, default language English, Czech translation),
+   then complete **App content** using `docs/PLAY_STORE.md` (privacy policy URL pointing to
+   `PRIVACY.md`, Data safety, ads: none, content rating and target audience questionnaires,
+   app access instructions: sign-in needs a ChatGPT account).
+4. App signing: steps in section 2 above; compare the fingerprint Play shows with the APK
+   fingerprint printed by `build-release.sh`.
+5. New personal developer accounts: upload the `.aab` to **Closed testing** first and keep at
+   least 12 testers opted in for 14 days; then apply for production access.
+6. GitHub: create the release only when the Play version is ready (same `versionCode`), with
+   `RELEASE_NOTES.md` as notes, the `.apk` and `SHA256SUMS-<version>.txt` as assets.
+7. After publishing, install the GitHub APK on a test device, then check that the Play build
+   updates over it (same certificate).
+
 ## Notes
 
 * Installs signed with a different key (e.g. a debug build) cannot be updated by release builds;
