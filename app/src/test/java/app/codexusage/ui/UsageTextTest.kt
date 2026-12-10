@@ -30,10 +30,12 @@ class UsageTextEnglishTest {
     fun formatsValuesAndCountdowns() {
         assertEquals("78%", UsageText.value(context, row(78)))
         assertEquals("Reset in 2h 34m", UsageText.countdown(context, Countdown.Remaining(0, 2, 34)))
-        assertEquals("Reset in 3d 12h", UsageText.countdown(context, Countdown.Remaining(3, 12, 5)))
+        assertEquals("Reset in 3d 12h 5m", UsageText.countdown(context, Countdown.Remaining(3, 12, 5)))
+        assertEquals("↻ 3d 12h", UsageText.shortCountdown(context, Countdown.Remaining(3, 12, 5)))
         assertEquals("Reset in 45m", UsageText.countdown(context, Countdown.Remaining(0, 0, 45)))
         assertEquals("Reset in 2h", UsageText.countdown(context, Countdown.Remaining(0, 2, 0)))
-        assertEquals("Reset in 4d", UsageText.countdown(context, Countdown.Remaining(4, 0, 9)))
+        assertEquals("Reset in 4d 0h 9m", UsageText.countdown(context, Countdown.Remaining(4, 0, 9)))
+        assertEquals("↻ 4d", UsageText.shortCountdown(context, Countdown.Remaining(4, 0, 9)))
         assertEquals("2 hours 34 minutes", UsageText.spokenDuration(context, Countdown.Remaining(0, 2, 34)))
         assertEquals("1 day 1 hour", UsageText.spokenDuration(context, Countdown.Remaining(1, 1, 5)))
         assertEquals("Reset in <1m", UsageText.countdown(context, Countdown.LessThanMinute))
@@ -89,7 +91,7 @@ class UsageTextCzechTest {
     fun formatsCzech() {
         assertEquals("78\u00A0%", UsageText.value(context, row(78)))
         assertEquals("Obnovení za 2\u00A0h 34\u00A0min", UsageText.countdown(context, Countdown.Remaining(0, 2, 34)))
-        assertEquals("Obnovení za 3\u00A0d 12\u00A0h", UsageText.countdown(context, Countdown.Remaining(3, 12, 0)))
+        assertEquals("Obnovení za 3\u00A0d 12\u00A0h 0\u00A0min", UsageText.countdown(context, Countdown.Remaining(3, 12, 0)))
         assertEquals("2 hodiny 34 minut", UsageText.spokenDuration(context, Countdown.Remaining(0, 2, 34)))
         assertEquals("5hodinový limit", UsageText.windowLabel(context, WindowKind.FIVE_HOUR, 18_000))
         assertEquals("Týdenní limit", UsageText.windowLabel(context, WindowKind.WEEKLY, 604_800))

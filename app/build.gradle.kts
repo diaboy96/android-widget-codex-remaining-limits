@@ -27,18 +27,24 @@ val releaseStoreFile = config("codexUsage.release.storeFile", "CODEX_USAGE_RELEA
 // It is downloaded at build time, never committed, and packaged as lib*.so so Android may run it.
 // ---------------------------------------------------------------------------------------------
 val codexVersion = "0.175.0"
-val codexAsset = "codex-app-server-aarch64-unknown-linux-musl.tar.gz"
-val codexSha256 = "2ae27d3fbd936b7352471b06db56db12d8835faeabfb7228c548669542e4d9d3"
 val codexNativeDir = layout.buildDirectory.dir("codex-native")
 
+// ABI -> (release asset, SHA-256). arm64 is always bundled. x86_64 is only for emulator test builds
+// (-PcodexUsage.includeX86_64=true) so the APK installs there; note that Android's app seccomp
+// filter on x86_64 blocks the poll(2) syscall used by the static binary, so Codex sign-in and sync
+// cannot run on x86_64 emulators. Real arm64 phones are unaffected.
+val codexAssets = mapOf(
+    "arm64-v8a" to ("codex-app-server-aarch64-unknown-linux-musl.tar.gz" to "2ae27d3fbd936b7352471b06db56db12d8835faeabfb7228c548669542e4d9d3"),
+    "x86_64" to ("codex-app-server-x86_64-unknown-linux-musl.tar.gz" to "254a2eaf34565c5eb0eabe235a0a190ac5e7e60d177350a2c9deb01ef474bb1b"),
+)
+val includeX86 = (findProperty("codexUsage.includeX86_64") as String?) == "true"
+val codexAbis = if (includeX86) listOf("arm64-v8a", "x86_64") else listOf("arm64-v8a")
+
 val fetchCodexAppServer by tasks.registering {
-    description = "Downloads and verifies the official codex-app-server $codexVersion for arm64."
-    val archive = layout.buildDirectory.file("codex-download/$codexVersion/$codexAsset")
-    val target = codexNativeDir.map { it.file("arm64-v8a/libcodex_app_server.so") }
-    inputs.property("sha256", codexSha256)
-    outputs.file(target)
+    description = "Downloads and verifies the official codex-app-server $codexVersion."
+    inputs.property("abis", codexAbis)
+    outputs.dir(codexNativeDir)
     doLast {
-        val archiveFile = archive.get().asFile
         fun sha256(f: File): String = MessageDigest.getInstance("SHA-256").let { md ->
             f.inputStream().use { input ->
                 val buf = ByteArray(1 shl 16)
@@ -46,19 +52,25 @@ val fetchCodexAppServer by tasks.registering {
             }
             md.digest().joinToString("") { "%02x".format(it) }
         }
-        if (!archiveFile.isFile || sha256(archiveFile) != codexSha256) {
-            archiveFile.parentFile.mkdirs()
-            val url = "https://github.com/openai/codex/releases/download/rust-v$codexVersion/$codexAsset"
-            logger.lifecycle("Downloading $url")
-            URI(url).toURL().openStream().use { input -> archiveFile.outputStream().use { input.copyTo(it) } }
+        val root = codexNativeDir.get().asFile
+        root.listFiles()?.filter { it.name !in codexAbis }?.forEach { it.deleteRecursively() }
+        for (abi in codexAbis) {
+            val (asset, expected) = codexAssets.getValue(abi)
+            val archiveFile = layout.buildDirectory.file("codex-download/$codexVersion/$asset").get().asFile
+            if (!archiveFile.isFile || sha256(archiveFile) != expected) {
+                archiveFile.parentFile.mkdirs()
+                val url = "https://github.com/openai/codex/releases/download/rust-v$codexVersion/$asset"
+                logger.lifecycle("Downloading $url")
+                URI(url).toURL().openStream().use { input -> archiveFile.outputStream().use { input.copyTo(it) } }
+            }
+            val actual = sha256(archiveFile)
+            check(actual == expected) { "Checksum mismatch for $asset: $actual" }
+            val out = File(root, "$abi/libcodex_app_server.so")
+            out.parentFile.mkdirs()
+            val entry = project.tarTree(project.resources.gzip(archiveFile)).matching { include("codex-app-server*") }.singleFile
+            entry.copyTo(out, overwrite = true)
+            out.setExecutable(true)
         }
-        val actual = sha256(archiveFile)
-        check(actual == codexSha256) { "Checksum mismatch for $codexAsset: $actual" }
-        val out = target.get().asFile
-        out.parentFile.mkdirs()
-        val entry = project.tarTree(project.resources.gzip(archiveFile)).matching { include("codex-app-server*") }.singleFile
-        entry.copyTo(out, overwrite = true)
-        out.setExecutable(true)
     }
 }
 
@@ -80,7 +92,7 @@ android {
         versionName = "1.0.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         // The bundled official Codex App Server is an ARM64 Linux executable.
-        ndk { abiFilters += "arm64-v8a" }
+        ndk { abiFilters += codexAbis }
     }
 
     signingConfigs {

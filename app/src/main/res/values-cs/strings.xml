@@ -106,12 +106,11 @@
     <string name="error_not_signed_in">Nejste přihlášeni.</string>
     <string name="error_blocked">Požadavek na neočekávanou adresu byl zablokován.</string>
     <string name="error_unknown">Něco se pokazilo. Zkuste to později.</string>
-    <string name="storage_error_title">Přihlašovací data byla smazána</string>
 
     <!-- Widget -->
     <string name="widget_loading">Načítání…</string>
     <string name="widget_loading_usage">Načítání využití…</string>
-    <string name="widget_not_configured">Přihlášení není v tomto sestavení dostupné</string>
+    <string name="widget_not_configured">Zařízení není podporováno</string>
     <string name="widget_signed_out">Přihlaste se a zobrazte si využití</string>
     <string name="widget_session_expired">Přihlášení vypršelo</string>
     <string name="widget_sign_in_again">Klepnutím se znovu přihlásíte</string>
@@ -124,7 +123,6 @@
     <string name="action_back">Zpět</string>
     <string name="action_cancel">Zrušit</string>
     <string name="action_retry">Zkusit znovu</string>
-    <string name="action_ok">OK</string>
     <string name="action_sign_out">Odhlásit se</string>
     <string name="action_remove_account">Odebrat účet</string>
 
@@ -147,21 +145,20 @@
     <string name="last_successful_refresh">Poslední úspěšná aktualizace</string>
     <string name="last_attempt">Poslední pokus</string>
     <string name="sync_interval">Aktualizace na pozadí</string>
-    <string name="open_official_dashboard">Otevřít oficiální stránku využití</string>
     <string name="signed_out_title">Přihlášení</string>
     <string name="signed_out_body">Přihlaste se účtem ChatGPT a zobrazte si zbývající využití Codexu. Přihlášení probíhá na oficiálním webu OpenAI.</string>
     <string name="session_expired_title">Přihlášení vypršelo</string>
     <string name="session_expired_body">OpenAI tuto relaci ukončilo, například po změně hesla nebo odhlášení jinde. Pro pokračování se přihlaste znovu.</string>
     <string name="sign_in_again">Přihlásit znovu</string>
-    <string name="not_configured_title">Přihlášení není dostupné</string>
-    <string name="not_configured_body">Toto sestavení nemá nastaveného OAuth klienta, a proto se nemůže přihlásit k OpenAI. OpenAI nezveřejnilo registraci klienta, která by aplikacím třetích stran povolovala číst využití Codexu. Podrobnosti najdete v README a docs/API.md.</string>
+    <string name="not_configured_title">Zařízení není podporováno</string>
+    <string name="not_configured_body">Codex Usage spouští v telefonu oficiální Codex App Server, který vyžaduje 64bitový procesor ARM (arm64-v8a).</string>
     <string name="not_signed_in">Nepřihlášeno</string>
 
     <!-- Sign-in -->
     <string name="sign_in_title">Přihlásit přes ChatGPT</string>
-    <string name="sign_in_intro">Přístup schválíte na oficiálním webu OpenAI. Aplikace vaše heslo nikdy neuvidí.</string>
+    <string name="sign_in_intro">Přihlášení využívá oficiální přihlášení Codexu, které v telefonu obsluhuje open-source Codex App Server. Přístup schválíte na auth.openai.com; aplikace nikdy neuvidí vaše heslo.</string>
     <string name="sign_in_steps">1. Klepněte na Zahájit přihlášení a získejte jednorázový kód.\n2. Otevřete stránku OpenAI a přihlaste se včetně případného ověření.\n3. Zadejte zde zobrazený kód.\n4. Vraťte se do aplikace; přihlášení bude pokračovat automaticky.</string>
-    <string name="sign_in_privacy">Aplikace pouze čte limity využití. Nemůže posílat dotazy, spouštět úlohy, kupovat kredity ani měnit nastavení účtu.</string>
+    <string name="sign_in_privacy">Aplikace pouze čte limity využití. Nikdy neposílá dotazy ani nespouští úlohy Codexu.</string>
     <string name="device_auth_enable_title">Pokud je přihlášení odmítnuto</string>
     <string name="device_auth_enable_body">Přihlášení kódem zařízení může být nutné nejdřív povolit: v ChatGPT otevřete Nastavení → Zabezpečení a zapněte autorizaci kódem zařízení pro Codex. Členové pracovního prostoru mohou potřebovat povolení od správce v oprávněních pracovního prostoru.</string>
     <string name="sign_in_start">Zahájit přihlášení</string>
@@ -209,7 +206,6 @@
     <string name="settings_notifications_denied">Oprávnění k oznámením bylo zamítnuto. Můžete ho povolit v nastavení Androidu.</string>
     <string name="settings_notify_five_hour">Upozornění na 5hodinový limit</string>
     <string name="settings_notify_weekly">Upozornění na týdenní limit</string>
-    <string name="settings_notify_reset">Upozornit na obnovení limitu</string>
     <string name="settings_notify_auth">Upozornit na vypršení přihlášení</string>
     <string name="settings_thresholds">Upozornit, když zbývající využití klesne na</string>
     <string name="settings_thresholds_hint">Každý práh upozorní jen jednou za období limitu. 0 % znamená vyčerpaný limit.</string>
@@ -223,23 +219,6 @@
     <string name="sign_out_confirm_body">Aplikace podle možností zneplatní relaci a smaže ze zařízení všechna uložená přihlašovací data i data o využití.</string>
 
     <!-- About -->
-    <string name="about_title">O aplikaci</string>
-    <string name="about_unofficial">Codex Usage je neoficiální nezávislá aplikace. Není vytvořena, schválena ani podporována společností OpenAI. ChatGPT a Codex jsou ochranné známky OpenAI.</string>
-    <string name="about_data_sources">Odkud data pocházejí</string>
-    <string name="about_data_sources_body">Využití se čte ze stejného endpointu, který používají oficiální nástroje Codex (chatgpt.com/backend-api/wham/usage). Procenta, časy obnovení i tarif pocházejí přímo od OpenAI. Aplikace zobrazuje zbývající využití (100 % minus spotřeba) zaokrouhlené dolů a nikdy hodnoty neodhaduje ani nevymýšlí.</string>
-    <string name="about_limitations">Omezení</string>
-    <string name="about_limitations_body">Endpoint pro využití není zdokumentovaný a může se bez varování změnit nebo přestat fungovat. Aktualizace na pozadí závisí na správě napájení Androidu. Odpočty vycházejí z času obnovení z poslední aktualizace; limit se zobrazí jako obnovený až po potvrzení od OpenAI.</string>
-    <string name="about_auth">Přihlášení</string>
-    <string name="about_auth_body">Přihlášení využívá autorizaci zařízení OpenAI na auth.openai.com. Heslo a ověřovací kroky zpracovává OpenAI. Identifikátor OAuth klienta se nastavuje při sestavení aplikace; aktuální stav autorizace popisuje README.</string>
-    <string name="about_privacy_body">Aplikace komunikuje pouze s auth.openai.com a chatgpt.com přes HTTPS. Tokeny jsou šifrovány AES-GCM klíčem v Android Keystore, uloženy v soukromém úložišti bez zálohování a při odhlášení smazány. Žádný backend, analytika, reklamy, sledování ani hlášení pádů.</string>
-    <string name="about_links">Oficiální odkazy</string>
-    <string name="link_usage_dashboard">Přehled využití Codexu</string>
-    <string name="link_codex_plan">Codex s tarifem ChatGPT</string>
-    <string name="link_usage_limits">Limity využití ChatGPT a Codexu</string>
-    <string name="link_dot">Začínáme s Dot</string>
-    <string name="link_codex_source">Zdrojový kód Codexu</string>
-    <string name="about_licenses">Open-source licence</string>
-    <string name="about_licenses_note">Plné znění licence: apache.org/licenses/LICENSE-2.0</string>
 
     <!-- Notifications -->
     <string name="channel_usage">Upozornění na využití</string>
@@ -254,4 +233,18 @@
     <string name="notif_reset_text">OpenAI hlásí nové období limitu.</string>
     <string name="notif_auth_title">Přihlášení vypršelo</string>
     <string name="notif_auth_text">Otevřete Codex Usage a přihlaste se znovu.</string>
+    <string name="miui_autostart_title">Povolit aktualizace na pozadí</string>
+    <string name="miui_autostart_body">Tento telefon blokuje úlohy na pozadí aplikacím bez „Automatického spuštění“. Bez něj se widget aktualizuje zhruba každých 30 minut a po klepnutí; po povolení každých 15 minut.</string>
+    <string name="miui_autostart_action">Otevřít nastavení automatického spuštění</string>
+    <string name="duration_days_hours_minutes">%1$d d %2$d h %3$d min</string>
+    <string name="channel_reset_sound">Obnovení limitů (se zvukem)</string>
+    <string name="channel_reset_silent">Obnovení limitů (tiše)</string>
+    <string name="channel_reset_description">Oznámí, když OpenAI potvrdí obnovení limitu Codexu</string>
+    <string name="channel_status">Stav využití</string>
+    <string name="channel_status_description">Trvalé oznámení se zbývajícím využitím a odpočty do obnovení</string>
+    <string name="settings_status_notification">Zobrazit využití v oznamovací liště</string>
+    <string name="settings_status_notification_hint">Trvalé oznámení s oběma limity a odpočty, aktualizované každou minutu z uložených dat.</string>
+    <string name="settings_reset_notifications">Upozornit na obnovení limitu</string>
+    <string name="settings_reset_sound">Přehrát zvuk při obnovení</string>
+    <string name="settings_reset_hint">Odesílá se až po potvrzení obnovení od OpenAI. Platí nastavení hlasitosti a režimu Nerušit.</string>
 </resources>

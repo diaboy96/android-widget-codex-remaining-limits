@@ -12,30 +12,37 @@ specifically `codex-rs/login`, `codex-rs/backend-client` and
 
 ## Authentication status
 
-**The default build cannot sign in.** This is a deliberate, documented blocker.
+**Working and verified on a real Android 12 device**: sign-in, live
+`account/rateLimits/read`, manual refresh and background refresh.
 
-* The usage endpoint accepts ChatGPT OAuth access tokens issued to the Codex client. The only
-  public way to obtain such a token is the OAuth flow of the Codex CLI, which uses the Codex
-  CLI's own public client identifier.
-* OpenAI has not published any statement that permits third-party applications to use the
-  Codex CLI's client identifier. OpenAI's documented route for third-party apps
-  ("Sign in with ChatGPT", developers.openai.com/siwc) requires an app-specific registered
-  client, has no Android SDK, and documents no usage or limits endpoint.
-* Using another application's OAuth client without permission would be impersonation, so the
-  client identifier is **not** bundled. `BuildConfig.OAUTH_CLIENT_ID` is empty by default, the
-  app shows "Sign-in unavailable", and no request is ever sent to OpenAI.
+The app does not implement OAuth itself. It runs the official **Codex App Server**
+(`codex-app-server` 0.175.0, `aarch64-unknown-linux-musl`, SHA-256-pinned) on the phone and uses
+its documented JSON-RPC methods over stdio:
 
-The complete flow is implemented and covered by tests against a mock server. To enable it, build
-with a client identifier you are permitted to use:
+| Purpose | Method |
+|---|---|
+| Handshake | `initialize` (`clientInfo`), then `initialized` |
+| Sign-in | `account/login/start` `{ "type": "chatgptDeviceCode" }` → `verificationUrl`, `userCode`, `loginId`; completion via the `account/login/completed` notification |
+| Account | `account/read` `{ "refreshToken": false }` → `account.email`, `account.planType` |
+| Usage | `account/rateLimits/read` → `rateLimitsByLimitId.codex.primary/secondary` (`usedPercent`, `windowDurationMins`, `resetsAt`) |
+| Sign-out | `account/logout` |
 
-```bash
-./gradlew assembleDebug -PcodexUsage.oauthClientId=<client-id>
-```
+Codex manages and refreshes the tokens (`CODEX_HOME/auth.json`, file store). While no App Server
+session is running, the app keeps that file only AES-GCM-encrypted with an Android Keystore key.
 
-The identifier can also come from `local.properties` (`codexUsage.oauthClientId=…`) or the
-environment variable `CODEX_USAGE_OAUTH_CLIENT_ID`. It is a public client identifier, not a
-secret, but it is still kept out of the repository. Whether a given identifier may be used for
-this app is a decision for its owner, not something this project can grant.
+Android-specific adaptations, all without modifying Codex:
+* The binary is packaged as `lib/arm64-v8a/libcodex_app_server.so` (legacy packaging) because
+  Android only allows executing files from the native-library directory.
+* A static musl binary has no `/etc/resolv.conf` on Android, so DNS fails. The app runs a
+  loopback-only HTTP CONNECT proxy (random per-run credential, OpenAI hosts only, port 443 only)
+  and passes it as `HTTPS_PROXY`; Android resolves the names.
+* Android's trusted CAs are exported to a PEM file passed as `SSL_CERT_FILE`.
+
+OpenAI's documentation states that App Server authentication "has never been permitted for
+commercial or hosted services". This app is personal, runs only on the owner's device and talks
+only to OpenAI.
+
+The sections below describe the underlying OpenAI endpoints that Codex itself uses.
 
 ## Device authorization flow
 

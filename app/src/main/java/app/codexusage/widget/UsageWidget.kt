@@ -55,6 +55,7 @@ import app.codexusage.data.ThemeMode
 import app.codexusage.ui.MainActivity
 import app.codexusage.ui.UsageText
 import java.time.Instant
+import kotlinx.coroutines.launch
 
 /**
  * Home screen widget. Rendering only reads locally cached state; it never performs network I/O.
@@ -85,6 +86,23 @@ class UsageWidget : GlanceAppWidget() {
 
 class UsageWidgetReceiver : GlanceAppWidgetReceiver() {
     override val glanceAppWidget: GlanceAppWidget = UsageWidget()
+
+    /**
+     * The system's periodic widget update (every 30 min) is also a sync trigger. Some vendor
+     * systems (e.g. MIUI without "Autostart") block WorkManager's background jobs but still deliver
+     * widget broadcasts, so this keeps the widget current there. Freshness gating prevents extra
+     * requests when WorkManager already synced.
+     */
+    override fun onUpdate(context: Context, appWidgetManager: android.appwidget.AppWidgetManager, appWidgetIds: IntArray) {
+        super.onUpdate(context, appWidgetManager, appWidgetIds)
+        val container = (context.applicationContext as CodexUsageApp).container
+        container.scope.launch {
+            container.awaitReady()
+            if (container.authManager.state.value is app.codexusage.auth.AuthState.SignedIn) {
+                container.usageRepository.refresh(SyncTrigger.PERIODIC)
+            }
+        }
+    }
 }
 
 /** Manual refresh from the widget: enqueues background work instead of fetching in the receiver. */
@@ -109,7 +127,12 @@ fun WidgetContent(model: WidgetModel, settings: AppSettings) {
     val size = LocalSize.current
     val fontScale = LocalContext.current.resources.configuration.fontScale
     val layout = WidgetLayout.forSize(size, fontScale)
-    val pad = if (layout == WidgetLayout.COMPACT) 10.dp else Padding
+    val pad = when (layout) {
+        WidgetLayout.ROW -> 8.dp
+        WidgetLayout.COMPACT -> 8.dp
+        WidgetLayout.HORIZONTAL -> 10.dp
+        else -> Padding
+    }
     val contentWidth = (size.width - pad * 2).coerceAtLeast(40.dp)
     Box(
         modifier = GlanceModifier
@@ -118,14 +141,21 @@ fun WidgetContent(model: WidgetModel, settings: AppSettings) {
             .cornerRadius(24.dp)
             .clickable(actionStartActivity<MainActivity>()),
     ) {
+        if (layout == WidgetLayout.ROW) {
+            RowBody(model, palette, size.width - pad * 2, pad)
+            return@Box
+        }
         Column(modifier = GlanceModifier.fillMaxSize().padding(pad)) {
-            Header(model, palette, layout)
+            val roomy = layout == WidgetLayout.LARGE ||
+                (layout == WidgetLayout.DETAILED && WidgetLayout.hasRoomForTitleAndFooter(size, fontScale))
+            Header(model, palette, layout, statusInHeader = !roomy)
             if (model.status == WidgetStatus.CONTENT) {
                 when (layout) {
                     WidgetLayout.COMPACT -> CompactBody(model, palette, contentWidth)
                     WidgetLayout.HORIZONTAL -> HorizontalBody(model, palette, contentWidth)
-                    WidgetLayout.DETAILED -> DetailedBody(model, palette, contentWidth, extras = 0)
+                    WidgetLayout.DETAILED -> DetailedBody(model, palette, contentWidth, extras = 0, footer = roomy)
                     WidgetLayout.LARGE -> DetailedBody(model, palette, contentWidth, extras = WidgetLayout.extraRowsThatFit(size, fontScale))
+                    WidgetLayout.ROW -> Unit
                 }
             } else {
                 MessageBody(model, palette)
@@ -133,6 +163,98 @@ fun WidgetContent(model: WidgetModel, settings: AppSettings) {
         }
         // Drawn on top of the header so its 44 dp touch target does not take layout space.
         RefreshButton(model, palette, touch = if (layout == WidgetLayout.COMPACT) 40.dp else 44.dp)
+    }
+}
+
+/** One-line layout for 4×1 / 2×1: both limits side by side, refresh button inline. */
+@Composable
+private fun RowBody(model: WidgetModel, palette: WidgetPalette, width: Dp, pad: Dp) {
+    val context = LocalContext.current
+    val narrow = width < 180.dp
+    val button = if (narrow) 0.dp else 32.dp
+    val showBars = width >= 200.dp
+    Row(
+        modifier = GlanceModifier.fillMaxSize().padding(horizontal = pad),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        if (model.status != WidgetStatus.CONTENT) {
+            val text = when (model.status) {
+                WidgetStatus.SIGNED_OUT -> context.getString(R.string.widget_signed_out)
+                WidgetStatus.SESSION_EXPIRED -> context.getString(R.string.widget_session_expired)
+                WidgetStatus.NOT_CONFIGURED -> context.getString(R.string.widget_not_configured)
+                WidgetStatus.NO_DATA -> model.error?.let { UsageText.shortError(context, it) } ?: context.getString(R.string.widget_no_data)
+                else -> context.getString(R.string.widget_loading)
+            }
+            Text(text, style = TextStyle(color = palette.text, fontSize = 12.sp), maxLines = 1, modifier = GlanceModifier.defaultWeight())
+        } else {
+            val gap = if (narrow) 6.dp else 10.dp
+            val column = ((width - button - gap * 2) / 2).coerceAtLeast(30.dp)
+            if (narrow) {
+                // 2×1: label above value; no bars or button (tap opens the app to refresh).
+                StackedLimit(model.fiveHour, palette, column)
+                Spacer(GlanceModifier.width(gap))
+                StackedLimit(model.weekly, palette, column)
+            } else {
+                RowLimit(model.fiveHour, palette, column, showBars)
+                Spacer(GlanceModifier.width(gap))
+                RowLimit(model.weekly, palette, column, showBars)
+                Spacer(GlanceModifier.width(gap))
+            }
+        }
+        if (!narrow) Box(modifier = GlanceModifier.size(button), contentAlignment = Alignment.Center) {
+            if (model.syncing) {
+                CircularProgressIndicator(modifier = GlanceModifier.size(14.dp), color = palette.muted)
+            } else if (model.status == WidgetStatus.CONTENT || model.status == WidgetStatus.NO_DATA) {
+                Box(
+                    modifier = GlanceModifier.size(button).cornerRadius(button / 2).clickable(actionRunCallback<RefreshAction>()),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Image(
+                        provider = ImageProvider(R.drawable.ic_refresh),
+                        contentDescription = context.getString(R.string.action_refresh),
+                        colorFilter = ColorFilter.tint(palette.muted),
+                        modifier = GlanceModifier.size(18.dp),
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun StackedLimit(row: LimitRow, palette: WidgetPalette, width: Dp) {
+    val context = LocalContext.current
+    Column(modifier = GlanceModifier.width(width).semantics { contentDescription = UsageText.rowDescription(context, row) }) {
+        Text(
+            text = UsageText.shortWindowLabel(context, row.windowKind, row.windowSeconds),
+            style = TextStyle(color = palette.muted, fontSize = 10.sp),
+            maxLines = 1,
+        )
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            CriticalMark(row, palette)
+            ValueText(row, palette, 13f)
+        }
+    }
+}
+
+@Composable
+private fun RowLimit(row: LimitRow, palette: WidgetPalette, width: Dp, showBar: Boolean) {
+    val context = LocalContext.current
+    Column(modifier = GlanceModifier.width(width).semantics { contentDescription = UsageText.rowDescription(context, row) }) {
+        Row(modifier = GlanceModifier.width(width), verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                text = UsageText.shortWindowLabel(context, row.windowKind, row.windowSeconds),
+                style = TextStyle(color = palette.muted, fontSize = 12.sp),
+                maxLines = 1,
+                modifier = GlanceModifier.defaultWeight(),
+            )
+            CriticalMark(row, palette)
+            ValueText(row, palette, 13f)
+        }
+        if (showBar && (row.kind == LimitKind.AVAILABLE || row.kind == LimitKind.EXHAUSTED)) {
+            Spacer(GlanceModifier.height(3.dp))
+            Bar(row, palette, width, height = 4.dp)
+        }
     }
 }
 
@@ -177,13 +299,17 @@ private fun GlanceModifier.surface(palette: WidgetPalette, settings: AppSettings
     }
 
 @Composable
-private fun Header(model: WidgetModel, palette: WidgetPalette, layout: WidgetLayout) {
+private fun Header(model: WidgetModel, palette: WidgetPalette, layout: WidgetLayout, statusInHeader: Boolean) {
     val context = LocalContext.current
-    val compactWithData = layout == WidgetLayout.COMPACT && model.status == WidgetStatus.CONTENT
-    // The 2×2 layout has no room for a footer, so its header carries the sync time and state.
-    val text = if (compactWithData) compactStatus(context, model)
-    else context.getString(if (layout == WidgetLayout.COMPACT) R.string.widget_title_short else R.string.widget_title).uppercase()
-    Row(modifier = GlanceModifier.fillMaxWidth().height(24.dp), verticalAlignment = Alignment.CenterVertically) {
+    val compactWithData = statusInHeader && model.status == WidgetStatus.CONTENT
+    // Without room for a footer, the header carries the sync time, state and (if wide) the plan.
+    val text = if (compactWithData) {
+        compactStatus(context, model) + if (layout != WidgetLayout.COMPACT) " · " + UsageText.plan(context, model.planType) else ""
+    } else context.getString(if (layout == WidgetLayout.COMPACT) R.string.widget_title_short else R.string.widget_title).uppercase()
+    Row(
+        modifier = GlanceModifier.fillMaxWidth().height(if (layout == WidgetLayout.COMPACT) 20.dp else 24.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
         Text(
             text = text,
             style = TextStyle(color = palette.muted, fontSize = 11.sp, fontWeight = if (compactWithData) FontWeight.Medium else FontWeight.Bold),
@@ -243,13 +369,21 @@ private fun CriticalMark(row: LimitRow, palette: WidgetPalette) {
 }
 
 @Composable
-private fun LimitBlock(row: LimitRow, palette: WidgetPalette, width: Dp, short: Boolean, countdown: Boolean, valueSize: Float = 14f) {
+private fun LimitBlock(
+    row: LimitRow,
+    palette: WidgetPalette,
+    width: Dp,
+    short: Boolean,
+    countdown: Boolean,
+    valueSize: Float = 14f,
+    labelSize: Float = 13f,
+) {
     val context = LocalContext.current
     Column(modifier = GlanceModifier.width(width).semantics { contentDescription = UsageText.rowDescription(context, row) }) {
         Row(modifier = GlanceModifier.width(width), verticalAlignment = Alignment.CenterVertically) {
             Text(
                 text = UsageText.rowLabel(context, row, short),
-                style = TextStyle(color = palette.text, fontSize = 13.sp),
+                style = TextStyle(color = palette.text, fontSize = labelSize.sp),
                 maxLines = 1,
                 modifier = GlanceModifier.defaultWeight(),
             )
@@ -267,7 +401,7 @@ private fun LimitBlock(row: LimitRow, palette: WidgetPalette, width: Dp, short: 
         if (countdown && (row.kind == LimitKind.AVAILABLE || row.kind == LimitKind.EXHAUSTED)) {
             Spacer(GlanceModifier.height(2.dp))
             Text(
-                text = UsageText.countdown(context, row.countdown),
+                text = if (short) UsageText.shortCountdown(context, row.countdown) else UsageText.countdown(context, row.countdown),
                 style = TextStyle(color = palette.muted, fontSize = 11.sp),
                 maxLines = 1,
             )
@@ -298,10 +432,10 @@ private fun app.codexusage.data.SyncErrorCode.isConnectivity() =
 
 @Composable
 private fun ColumnScope.CompactBody(model: WidgetModel, palette: WidgetPalette, width: Dp) {
+    Spacer(GlanceModifier.height(2.dp))
+    LimitBlock(model.fiveHour, palette, width, short = true, countdown = false, valueSize = 12f, labelSize = 12f)
     Spacer(GlanceModifier.height(4.dp))
-    LimitBlock(model.fiveHour, palette, width, short = true, countdown = false, valueSize = 13f)
-    Spacer(GlanceModifier.height(6.dp))
-    LimitBlock(model.weekly, palette, width, short = true, countdown = false, valueSize = 13f)
+    LimitBlock(model.weekly, palette, width, short = true, countdown = false, valueSize = 12f, labelSize = 12f)
     Spacer(GlanceModifier.defaultWeight())
 }
 
@@ -327,11 +461,10 @@ private fun ColumnScope.HorizontalBody(model: WidgetModel, palette: WidgetPalett
         LimitBlock(model.weekly, palette, column, short = true, countdown = true)
     }
     Spacer(GlanceModifier.defaultWeight())
-    Footer(model, palette, includePlan = true, fontSize = 10f)
 }
 
 @Composable
-private fun ColumnScope.DetailedBody(model: WidgetModel, palette: WidgetPalette, width: Dp, extras: Int) {
+private fun ColumnScope.DetailedBody(model: WidgetModel, palette: WidgetPalette, width: Dp, extras: Int, footer: Boolean = true) {
     Spacer(GlanceModifier.height(8.dp))
     LimitBlock(model.fiveHour, palette, width, short = false, countdown = true)
     Spacer(GlanceModifier.height(10.dp))
@@ -341,7 +474,7 @@ private fun ColumnScope.DetailedBody(model: WidgetModel, palette: WidgetPalette,
         LimitBlock(row, palette, width, short = false, countdown = true)
     }
     Spacer(GlanceModifier.defaultWeight())
-    Footer(model, palette, includePlan = true)
+    if (footer) Footer(model, palette, includePlan = true)
 }
 
 

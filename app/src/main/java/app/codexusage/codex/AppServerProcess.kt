@@ -87,6 +87,7 @@ class AppServerProcess private constructor(private val process: Process) : Close
     private fun readStderr() {
         try {
             process.errorStream.bufferedReader().forEachLine { line ->
+                if (app.codexusage.BuildConfig.DEBUG) AppLog.d("server: " + line.take(400))
                 synchronized(stderrTail) {
                     stderrTail.addLast(Redaction.redact(line).take(300))
                     while (stderrTail.size > 20) stderrTail.removeFirst()

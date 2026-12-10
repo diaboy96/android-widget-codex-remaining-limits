@@ -51,6 +51,10 @@
             android:name="androidx.work.impl.foreground.SystemForegroundService"
             tools:node="remove" />
 
+        <receiver
+            android:name=".sync.TickReceiver"
+            android:exported="false" />
+
         <!-- Removes the default WorkManager initializer; the app supplies its own configuration. -->
         <provider
             android:name="androidx.startup.InitializationProvider"

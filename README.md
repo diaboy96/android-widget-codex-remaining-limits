@@ -7,11 +7,12 @@ your plan and when the data was last refreshed.
 > **Unofficial.** Codex Usage is an independent project. It is not made, endorsed or supported
 > by OpenAI. It reads an undocumented OpenAI interface that can change at any time.
 
-> **Sign-in status.** The default build **cannot sign in**. OpenAI has not published a way for
-> third-party apps to obtain the token the usage endpoint requires, so no OAuth client
-> identifier is bundled. The complete sign-in flow is implemented and tested against a mock
-> server, and can be enabled at build time with a client identifier you are permitted to use.
-> See [docs/API.md](docs/API.md#authentication-status).
+> **How sign-in works.** The app bundles the official open-source Codex App Server
+> (`codex-app-server` from github.com/openai/codex, pinned and checksum-verified at build time)
+> and runs it on the phone. Sign-in is Codex's own device-code sign-in on auth.openai.com, and
+> Codex stores and refreshes the tokens itself. OpenAI's App Server documentation does not
+> permit this sign-in for commercial or hosted services; this app is for personal use on your own
+> device. Requires a 64-bit ARM (arm64-v8a) phone.
 
 ## Features
 
@@ -23,16 +24,19 @@ your plan and when the data was last refreshed.
 * Semantic colors: green 51–100 %, amber 21–50 %, red 0–20 %, gray when unknown. Every limit
   also shows its number and a status word ("Low", "Exhausted"), so color is never the only cue.
 * Dashboard: account and plan, detailed limit cards with exact reset date and time, additional
-  limit buckets, credits, workspace spend limits, sync status, pull to refresh, and a link to the
-  official usage page.
-* Distinct states: available, exhausted, not in plan, not available, unlimited. Nothing is
+  limit buckets, credits, workspace spend limits, sync status and pull to refresh.
+* Distinct states: available, exhausted, not in plan, not available. Nothing is
   estimated or filled in; if OpenAI does not report a value, the app says so.
 * Background refresh with WorkManager every 15, 30, 60 or 120 minutes. It survives reboots,
   respects Retry-After and backs off exponentially. Offline, the app keeps the last data and
   marks it stale.
-* Optional local notifications (off by default): low remaining usage at configurable thresholds
-  (default 20 %, 10 %, 0 %), exhaustion, confirmed resets and sign-in expiry. Each fires at
-  most once per limit period.
+* Countdowns (`2h 34m`, `3d 12h 45m`) update every minute from saved data without API requests.
+  A limit is shown as reset only after OpenAI confirms it.
+* Optional notifications (all off by default):
+  * an ongoing status notification with both limits, bars and countdowns;
+  * a separate notification, with or without sound, when OpenAI confirms a limit reset
+    (once per reset, its own channel; volume and Do Not Disturb apply);
+  * low remaining usage at configurable thresholds (default 20 %, 10 %, 0 %) and sign-in expiry.
 * Light, dark and system themes, optional wallpaper (dynamic) colors, English and Czech, font
   scaling and TalkBack descriptions.
 * Dot: shown only if OpenAI reports a separate, measurable Dot limit. Today it does not, so the
@@ -66,6 +70,9 @@ Outputs:
 
 Prebuilt artifacts:
 
+The first build downloads `codex-app-server` 0.175.0 (~92 MB) from the official GitHub release
+and verifies its SHA-256; the APK is therefore about 115 MB.
+
 * `dist/CodexUsage.apk`: installable, debug-signed build of this source
 * `dist/CodexUsage-release-unsigned.apk`: minified release build; sign it before installing
 
@@ -76,7 +83,6 @@ All of these can be Gradle properties (`-P…` or `~/.gradle/gradle.properties`)
 
 | Property | Environment variable | Purpose |
 |---|---|---|
-| `codexUsage.oauthClientId` | `CODEX_USAGE_OAUTH_CLIENT_ID` | OAuth public client identifier that enables sign-in |
 | `codexUsage.release.storeFile` | `CODEX_USAGE_RELEASE_STORE_FILE` | Release keystore |
 | `codexUsage.release.storePassword` | `CODEX_USAGE_RELEASE_STORE_PASSWORD` | Keystore password |
 | `codexUsage.release.keyAlias` | `CODEX_USAGE_RELEASE_KEY_ALIAS` | Key alias |
@@ -116,8 +122,6 @@ You can add several widgets; all of them update together.
 
 ## Sign in
 
-Requires a build with an OAuth client identifier (see above).
-
 1. Open the app and tap **Start sign-in**.
 2. Tap **Open sign-in page**. The official `auth.openai.com` page opens in a browser tab. Sign
    in there, including any MFA step. The app never sees your password.
@@ -129,6 +133,10 @@ feature that may need to be enabled. In ChatGPT on the web, open **Settings → 
 turn on device code authorization for Codex. In a ChatGPT workspace, an admin may need to allow
 it in workspace permissions. Then start sign-in again.
 
+**Xiaomi / POCO (MIUI):** MIUI blocks background jobs for sideloaded apps until "Autostart" is
+enabled (Settings → Apps → Codex Usage → Autostart; the app shows a shortcut). Without it the
+widget still refreshes through the system's 30-minute widget update and on manual refresh.
+
 ## Usage notes
 
 * Values are **remaining** usage: 100 % minus the percentage OpenAI reports as used, rounded
@@ -137,11 +145,6 @@ it in workspace permissions. Then start sign-in again.
   data was last refreshed and labels old data as stale.
 * When a reset time passes, the app shows *Reset due · awaiting update* until OpenAI confirms the
   new values; it never assumes 100 %.
-
-## Screenshots
-
-Renders of the dashboard and every widget size, in light, dark, English and Czech, are in
-[docs/screenshots](docs/screenshots). They show fabricated test data, not a real account.
 
 ## Documentation
 

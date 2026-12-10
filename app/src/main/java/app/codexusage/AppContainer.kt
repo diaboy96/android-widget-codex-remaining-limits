@@ -23,6 +23,9 @@ import app.codexusage.notify.UsageNotifier
 import app.codexusage.security.KeystoreSecretCipher
 import app.codexusage.sync.SyncScheduler
 import app.codexusage.widget.UsageWidgetReceiver
+import app.codexusage.widget.WidgetPresenter
+import app.codexusage.sync.CountdownTicker
+import app.codexusage.usage.Staleness
 import app.codexusage.widget.WidgetUpdater
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
@@ -94,7 +97,17 @@ class AppContainer(context: Context, val clock: Clock = SystemClock) {
                 ready.complete(Unit)
             }
             if (authManager.state.value is AuthState.SignedIn) {
-                syncScheduler.schedulePeriodic(settingsRepository.current().syncIntervalMinutes)
+                // UPDATE (not KEEP) re-registers the job with the system scheduler on every process
+                // start, so a lost JobScheduler entry heals itself; the period's timing is kept.
+                syncScheduler.schedulePeriodic(settingsRepository.current().syncIntervalMinutes, replace = true)
+            }
+        }
+        scope.launch {
+            // Apply notification-related settings immediately (status notification, reset sound).
+            settingsRepository.settings.map { it.statusNotification to it.resetSound }.distinctUntilChanged().collect { (_, sound) ->
+                notifier.resetSound = sound
+                awaitReady()
+                bestEffort { refreshDisplays() }
             }
         }
         scope.launch {
@@ -116,41 +129,49 @@ class AppContainer(context: Context, val clock: Clock = SystemClock) {
 
     suspend fun awaitReady() = ready.await()
 
-    /** Re-renders all widgets and schedules the next network-free re-render. */
+    /** Re-renders widgets and the status notification from cached data, then arms the minute tick. */
     suspend fun refreshDisplays() {
         widgetUpdater.refresh()
-        scheduleNextRender()
+        val settings = settingsRepository.current()
+        val signedIn = authManager.state.value is AuthState.SignedIn
+        if (settings.statusNotification && signedIn) {
+            val model = WidgetPresenter.present(usageRepository.current(), authManager.state.value, settings, usageRepository.syncing.value, clock.now())
+            notifier.showStatus(model)
+        } else {
+            notifier.cancelStatus()
+        }
+        val hasWidgets = AppWidgetManager.getInstance(appContext)
+            .getAppWidgetIds(ComponentName(appContext, UsageWidgetReceiver::class.java)).isNotEmpty()
+        if (signedIn && (hasWidgets || settings.statusNotification)) CountdownTicker.schedule(appContext)
+        else CountdownTicker.cancel(appContext)
     }
 
-    private suspend fun scheduleNextRender() {
-        val manager = AppWidgetManager.getInstance(appContext)
-        val hasWidgets = manager.getAppWidgetIds(ComponentName(appContext, UsageWidgetReceiver::class.java)).isNotEmpty()
-        if (!hasWidgets || authManager.state.value !is AuthState.SignedIn) return
+    /**
+     * Minute tick: updates countdowns locally. Once a reset time has passed, the backend is asked
+     * to confirm the reset (at most every [RESET_CHECK_SPACING]); nothing is assumed locally.
+     */
+    suspend fun onTick() {
+        refreshDisplays()
+        if (authManager.state.value !is AuthState.SignedIn) return
         val cached = usageRepository.current()
-        val snapshot = cached.snapshot ?: return
         val now = clock.now()
-        val interval = settingsRepository.current().syncIntervalMinutes
-        val candidates = buildList {
-            snapshot.main?.windows.orEmpty().mapNotNullTo(this) { w ->
-                w.resetAtEpochSec?.let { Instant.ofEpochSecond(it).plusSeconds(5) }
-            }
-            add(Instant.ofEpochMilli(snapshot.fetchedAtEpochMs).plus(Duration.ofMinutes(interval * 2L + 10)).plusSeconds(5))
-            add(now.plus(MAX_RENDER_GAP))
+        val lastAttempt = cached.sync.lastAttemptEpochMs ?: 0
+        if (Staleness.hasPassedReset(now, cached.snapshot) && now.toEpochMilli() - lastAttempt > RESET_CHECK_SPACING.toMillis()) {
+            usageRepository.refresh(SyncTrigger.RESET_DUE)
         }
-        val next = candidates.filter { it.isAfter(now) }.minOrNull() ?: return
-        syncScheduler.scheduleRender(Duration.between(now, next))
     }
 
     /** Completes even if the caller is cancelled (e.g. the screen is closed during revocation). */
     suspend fun signOut() = withContext(NonCancellable) {
         syncScheduler.cancelAll()
+        CountdownTicker.cancel(appContext)
         usageRepository.clear()
         notifier.cancelAll()
         authManager.signOut()
     }
 
     private companion object {
-        /** Upper bound between network-free widget re-renders, so countdowns stay accurate. */
-        val MAX_RENDER_GAP: Duration = Duration.ofMinutes(30)
+        /** Minimum time between backend checks while a passed reset awaits confirmation. */
+        val RESET_CHECK_SPACING: Duration = Duration.ofMinutes(2)
     }
 }

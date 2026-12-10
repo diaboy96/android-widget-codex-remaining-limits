@@ -169,6 +169,7 @@ internal fun UsageContent(auth: AuthState.SignedIn, cached: CachedState?, settin
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item { StatusBanner(cached, model.stale, model.resetPending, syncing) }
+        if (isXiaomi()) item { AutostartHint() }
         if (snapshot == null) {
             item {
                 SectionCard {
@@ -290,3 +291,25 @@ private fun maskId(id: String): String = if (id.length <= 8) id else "…" + id.
 @Composable
 fun DashboardPreviewContent(auth: AuthState.SignedIn, cached: CachedState?, settings: AppSettings, syncing: Boolean, now: Instant) =
     UsageContent(auth, cached, settings, syncing, now)
+
+private fun isXiaomi(): Boolean =
+    android.os.Build.MANUFACTURER.lowercase(java.util.Locale.ROOT) in setOf("xiaomi", "redmi", "poco")
+
+/** MIUI blocks WorkManager jobs unless "Autostart" is enabled for the app; offer a shortcut. */
+@Composable
+private fun AutostartHint() {
+    val context = LocalContext.current
+    SectionCard {
+        Text(stringResource(R.string.miui_autostart_title), style = MaterialTheme.typography.titleSmall)
+        Text(stringResource(R.string.miui_autostart_body), style = MaterialTheme.typography.bodySmall)
+        TextButton(onClick = {
+            val miui = android.content.Intent().setComponent(
+                android.content.ComponentName("com.miui.securitycenter", "com.miui.permcenter.autostart.AutoStartManagementActivity"),
+            ).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+            val fallback = android.content.Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS)
+                .setData(android.net.Uri.fromParts("package", context.packageName, null))
+                .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+            runCatching { context.startActivity(miui) }.onFailure { runCatching { context.startActivity(fallback) } }
+        }) { Text(stringResource(R.string.miui_autostart_action)) }
+    }
+}

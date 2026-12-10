@@ -93,6 +93,21 @@ class ThresholdEvaluatorTest {
     }
 
     @Test
+    fun resetAlertIsIndependentAndNotRepeated() {
+        val s = AppSettings(notificationsEnabled = false, notifyReset = true)
+        val before = snap(90.0)
+        val after = snap(0.0, fiveReset = 1000 + 18_000)
+        val (first, state) = ThresholdEvaluator.evaluate(before, after, s, NotificationState())
+        assertEquals(listOf<UsageAlert>(UsageAlert.Reset(WindowKind.FIVE_HOUR)), first)
+        // The same confirmed reset seen again (e.g. compared with an older cached snapshot) is not re-announced.
+        val (second, _) = ThresholdEvaluator.evaluate(before, after, s, state)
+        assertTrue(second.isEmpty())
+        // Disabled: no alert.
+        val (off, _) = ThresholdEvaluator.evaluate(before, after, s.copy(notifyReset = false), NotificationState())
+        assertTrue(off.isEmpty())
+    }
+
+    @Test
     fun missingUsageNeverAlerts() {
         val (alerts, _) = ThresholdEvaluator.evaluate(null, snap(null, null), enabled, NotificationState())
         assertTrue(alerts.isEmpty())

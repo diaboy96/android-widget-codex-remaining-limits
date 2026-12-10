@@ -52,15 +52,15 @@ class WidgetRenderTest {
         setContext(context)
         val settings = AppSettings()
         provideComposable { WidgetContent(model(settings = settings), settings) }
-        onNode(hasTextEqualTo("CODEX USAGE")).assertExists()
+        // At the minimum 4×3 height the header carries sync time and plan instead of the title.
+        onNode(hasTextEqualTo("CODEX USAGE")).assertDoesNotExist()
         onNode(hasTextEqualTo("5-hour limit")).assertExists()
         onNode(hasTextEqualTo("78%")).assertExists()
         onNode(hasTextEqualTo("Weekly limit")).assertExists()
         onNode(hasTextEqualTo("36%")).assertExists()
         onNode(hasTextEqualTo("Reset in 2h")).assertExists()
-        onNode(hasTextEqualTo("Reset in 3d 11h")).assertExists()
+        onNode(hasTextEqualTo("Reset in 3d 11h 26m")).assertExists()
         onNode(hasText("ChatGPT Plus")).assertExists()
-        onNode(hasText("Updated")).assertExists()
         onNode(hasContentDescription("Refresh")).assertExists()
         onNode(hasText("Dot")).assertDoesNotExist()
         onNode(hasText("Shared allowance")).assertDoesNotExist()
@@ -151,7 +151,7 @@ class WidgetRenderCzechTest {
         setContext(context)
         val settings = AppSettings()
         provideComposable { WidgetContent(model(settings = settings), settings) }
-        onNode(hasTextEqualTo("VYUŽITÍ CODEXU")).assertExists()
+        onNode(hasText("ChatGPT Plus")).assertExists()
         onNode(hasTextEqualTo("5hodinový limit")).assertExists()
         onNode(hasTextEqualTo("78\u00A0%")).assertExists()
         onNode(hasTextEqualTo("Obnovení za 2\u00A0h")).assertExists()

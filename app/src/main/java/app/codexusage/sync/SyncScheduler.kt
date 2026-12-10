@@ -60,27 +60,12 @@ class SyncScheduler(private val workManager: WorkManager) {
         workManager.cancelUniqueWork(PERIODIC_NAME)
         workManager.cancelUniqueWork(ONE_TIME_NAME)
         workManager.cancelUniqueWork(RETRY_NAME)
-        workManager.cancelUniqueWork(RENDER_NAME)
-    }
-
-    /**
-     * Re-renders widgets without network access at [at] so countdowns, "reset due" and "stale"
-     * labels stay correct while syncs are deferred (offline, Doze).
-     */
-    fun scheduleRender(delay: Duration) {
-        val request = OneTimeWorkRequestBuilder<WidgetRenderWorker>()
-            .setInitialDelay(delay.toMillis().coerceAtLeast(MIN_RENDER_DELAY_MS), TimeUnit.MILLISECONDS)
-            .addTag(TAG)
-            .build()
-        workManager.enqueueUniqueWork(RENDER_NAME, ExistingWorkPolicy.REPLACE, request)
     }
 
     companion object {
         const val PERIODIC_NAME = "usage-sync-periodic"
         const val ONE_TIME_NAME = "usage-sync-now"
         const val RETRY_NAME = "usage-sync-retry"
-        const val RENDER_NAME = "widget-render"
-        private const val MIN_RENDER_DELAY_MS = 60_000L
         const val TAG = "usage-sync"
         private const val BACKOFF_SECONDS = 60L
     }

@@ -28,7 +28,7 @@ import kotlinx.coroutines.sync.withLock
 import java.io.IOException
 import java.time.Duration
 
-enum class SyncTrigger { MANUAL, APP_OPEN, PERIODIC, AFTER_SIGN_IN, RETRY }
+enum class SyncTrigger { MANUAL, APP_OPEN, PERIODIC, AFTER_SIGN_IN, RETRY, RESET_DUE }
 
 sealed interface SyncResult {
     data object Success : SyncResult
@@ -97,6 +97,8 @@ class UsageRepository(
         val freshFor = when (trigger) {
             SyncTrigger.APP_OPEN -> Duration.ofMinutes(appSettings.syncIntervalMinutes.toLong())
             SyncTrigger.PERIODIC, SyncTrigger.RETRY -> Duration.ofMinutes(2)
+            // A passed reset time makes the cached data outdated, whatever its age.
+            SyncTrigger.RESET_DUE -> Duration.ZERO
             SyncTrigger.MANUAL, SyncTrigger.AFTER_SIGN_IN -> Duration.ofSeconds(MIN_MANUAL_SPACING_SEC)
         }
         if (trigger != SyncTrigger.AFTER_SIGN_IN && before.snapshot != null && lastSuccess != null &&

@@ -42,6 +42,7 @@
     <string name="plan_unknown">Unknown plan</string>
 
     <!-- Time -->
+    <string name="reset_in_short" translatable="false">↻ %1$s</string>
     <string name="reset_in">Reset in %1$s</string>
     <string name="reset_at">Resets %1$s</string>
     <string name="reset_pending">Reset due · awaiting update</string>
@@ -98,12 +99,11 @@
     <string name="error_not_signed_in">You are not signed in.</string>
     <string name="error_blocked">A request to an unexpected address was blocked.</string>
     <string name="error_unknown">Something went wrong. Try again later.</string>
-    <string name="storage_error_title">Sign-in data reset</string>
 
     <!-- Widget -->
     <string name="widget_loading">Loading…</string>
     <string name="widget_loading_usage">Loading usage…</string>
-    <string name="widget_not_configured">Sign-in is not available in this build</string>
+    <string name="widget_not_configured">Device not supported</string>
     <string name="widget_signed_out">Sign in to show your usage</string>
     <string name="widget_session_expired">Session expired</string>
     <string name="widget_sign_in_again">Tap to sign in again</string>
@@ -116,7 +116,6 @@
     <string name="action_back">Back</string>
     <string name="action_cancel">Cancel</string>
     <string name="action_retry">Try again</string>
-    <string name="action_ok">OK</string>
     <string name="action_sign_out">Sign out</string>
     <string name="action_remove_account">Remove account</string>
 
@@ -139,21 +138,20 @@
     <string name="last_successful_refresh">Last successful refresh</string>
     <string name="last_attempt">Last attempt</string>
     <string name="sync_interval">Background refresh</string>
-    <string name="open_official_dashboard">Open the official usage page</string>
     <string name="signed_out_title">Sign in</string>
     <string name="signed_out_body">Sign in with your ChatGPT account to show your remaining Codex usage. Sign-in happens on the official OpenAI website.</string>
     <string name="session_expired_title">Session expired</string>
     <string name="session_expired_body">OpenAI ended this session, for example after a password change or sign-out elsewhere. Sign in again to continue.</string>
     <string name="sign_in_again">Sign in again</string>
-    <string name="not_configured_title">Sign-in unavailable</string>
-    <string name="not_configured_body">This build has no OAuth client configured, so it cannot sign in to OpenAI. OpenAI has not published a client registration that permits third-party apps to read Codex usage. See README and docs/API.md for details.</string>
+    <string name="not_configured_title">Device not supported</string>
+    <string name="not_configured_body">Codex Usage runs the official Codex App Server on the phone, which needs a 64-bit ARM (arm64-v8a) processor.</string>
     <string name="not_signed_in">Not signed in</string>
 
     <!-- Sign-in -->
     <string name="sign_in_title">Sign in with ChatGPT</string>
-    <string name="sign_in_intro">You approve access on the official OpenAI website. This app never sees your password.</string>
+    <string name="sign_in_intro">Sign-in uses the official Codex sign-in, run on this phone by the open-source Codex App Server. You approve access on auth.openai.com; this app never sees your password.</string>
     <string name="sign_in_steps">1. Tap Start sign-in to get a one-time code.\n2. Open the OpenAI page and sign in, including any verification step.\n3. Enter the code shown here.\n4. Return to this app; it continues automatically.</string>
-    <string name="sign_in_privacy">The app only reads your usage limits. It cannot send prompts, run tasks, buy credits or change account settings.</string>
+    <string name="sign_in_privacy">The app only reads your usage limits. It never sends prompts or runs Codex tasks.</string>
     <string name="device_auth_enable_title">If sign-in is rejected</string>
     <string name="device_auth_enable_body">Device code sign-in may need to be enabled first: in ChatGPT, open Settings → Security and turn on device code authorization for Codex. Workspace members may need their admin to allow it in workspace permissions.</string>
     <string name="sign_in_start">Start sign-in</string>
@@ -201,7 +199,6 @@
     <string name="settings_notifications_denied">Notification permission was denied. You can allow it in Android settings.</string>
     <string name="settings_notify_five_hour">5-hour limit alerts</string>
     <string name="settings_notify_weekly">Weekly limit alerts</string>
-    <string name="settings_notify_reset">Notify when a limit resets</string>
     <string name="settings_notify_auth">Notify when sign-in expires</string>
     <string name="settings_thresholds">Alert when remaining usage drops to</string>
     <string name="settings_thresholds_hint">Each threshold alerts once per limit period. 0% means the allowance is exhausted.</string>
@@ -215,23 +212,6 @@
     <string name="sign_out_confirm_body">The app will revoke its session where possible and delete all saved sign-in and usage data from this device.</string>
 
     <!-- About -->
-    <string name="about_title">About</string>
-    <string name="about_unofficial">Codex Usage is an unofficial, independent app. It is not made, endorsed or supported by OpenAI. ChatGPT and Codex are trademarks of OpenAI.</string>
-    <string name="about_data_sources">Where the data comes from</string>
-    <string name="about_data_sources_body">Usage is read from the same endpoint the official Codex tools use (chatgpt.com/backend-api/wham/usage). Percentages, reset times and plan come straight from OpenAI. The app shows remaining usage (100% minus used), rounded down, and never estimates or invents values.</string>
-    <string name="about_limitations">Limitations</string>
-    <string name="about_limitations_body">The usage endpoint is undocumented and may change or stop working without notice. Background refresh depends on Android power management. Countdowns use the reset time from the last refresh; a limit is shown as reset only after OpenAI confirms it.</string>
-    <string name="about_auth">Sign-in</string>
-    <string name="about_auth_body">Sign-in uses OpenAI\'s device authorization flow on auth.openai.com. Your password and verification steps are handled by OpenAI. The OAuth client identifier is set when the app is built; see the README for the current authorization status.</string>
-    <string name="about_privacy_body">The app talks only to auth.openai.com and chatgpt.com over HTTPS. Tokens are encrypted with AES-GCM using a key in the Android Keystore, kept in private no-backup storage, and erased on sign-out. There is no backend, analytics, advertising, tracking or crash reporting.</string>
-    <string name="about_links">Official links</string>
-    <string name="link_usage_dashboard">Codex usage dashboard</string>
-    <string name="link_codex_plan">Using Codex with your ChatGPT plan</string>
-    <string name="link_usage_limits">ChatGPT and Codex usage limits</string>
-    <string name="link_dot">Getting started with your dot</string>
-    <string name="link_codex_source">Codex source code</string>
-    <string name="about_licenses">Open-source licenses</string>
-    <string name="about_licenses_note">Full license texts: apache.org/licenses/LICENSE-2.0</string>
 
     <!-- Notifications -->
     <string name="channel_usage">Usage alerts</string>
@@ -246,4 +226,18 @@
     <string name="notif_reset_text">OpenAI reports a new limit period.</string>
     <string name="notif_auth_title">Sign-in expired</string>
     <string name="notif_auth_text">Open Codex Usage to sign in again.</string>
+    <string name="miui_autostart_title">Allow background refresh</string>
+    <string name="miui_autostart_body">This phone blocks background jobs for apps without “Autostart”. Without it the widget still refreshes about every 30 minutes and on tap; enable Autostart for refreshes every 15 minutes.</string>
+    <string name="miui_autostart_action">Open Autostart settings</string>
+    <string name="duration_days_hours_minutes">%1$dd %2$dh %3$dm</string>
+    <string name="channel_reset_sound">Limit resets (sound)</string>
+    <string name="channel_reset_silent">Limit resets (silent)</string>
+    <string name="channel_reset_description">Announces when OpenAI confirms that a Codex limit has reset</string>
+    <string name="channel_status">Usage status</string>
+    <string name="channel_status_description">Ongoing notification with remaining usage and reset countdowns</string>
+    <string name="settings_status_notification">Show usage in the notification bar</string>
+    <string name="settings_status_notification_hint">An ongoing notification with both limits and countdowns, updated every minute from saved data.</string>
+    <string name="settings_reset_notifications">Notify when a limit resets</string>
+    <string name="settings_reset_sound">Play a sound for resets</string>
+    <string name="settings_reset_hint">Sent only after OpenAI confirms the reset. Volume and Do Not Disturb settings apply.</string>
 </resources>

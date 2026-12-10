@@ -32,6 +32,8 @@ data class NotificationState(
     /** Thresholds already notified, keyed by `<kind>@<resetAt>` so each window period alerts once. */
     val sentThresholds: Map<String, Set<Int>> = emptyMap(),
     val authExpiryNotified: Boolean = false,
+    /** Last confirmed reset already announced per window kind (new period's reset time). */
+    val notifiedResets: Map<String, Long> = emptyMap(),
 )
 
 /** Everything persisted about usage. Schema-versioned; unreadable data is discarded, never guessed. */
