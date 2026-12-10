@@ -249,4 +249,8 @@
     <string name="settings_reset_hint">Odesílá se až po potvrzení obnovení od OpenAI. Platí nastavení hlasitosti a režimu Nerušit.</string>
     <string name="open_source_licenses">Open-source licence</string>
     <string name="action_close">Zavřít</string>
+    <string name="licenses_codex_dependencies">Závislosti Codexu</string>
+    <string name="widget_signed_out_short">Přihlásit se</string>
+    <string name="widget_session_expired_short">Přihlásit znovu</string>
+    <string name="widget_not_configured_short">Nepodporováno</string>
 </resources>

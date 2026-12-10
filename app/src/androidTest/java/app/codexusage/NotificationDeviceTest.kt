@@ -40,6 +40,41 @@ class NotificationDeviceTest {
 
     private fun active(id: Int) = manager.activeNotifications.firstOrNull { it.id == id }
 
+    /**
+     * Full reset path without waiting for a real reset: two fabricated snapshots (before / after a
+     * new window period with lower usage) go through the real ThresholdEvaluator, and the resulting
+     * alerts are posted by the real notifier on the sound channel. The weekly one stays visible.
+     */
+    @Test
+    fun confirmedResetPostsNotificationWithSound() {
+        assumeTrue(notifier.canPost())
+        kotlinx.coroutines.runBlocking { (context.applicationContext as CodexUsageApp).container.awaitReady() }
+        val t = Instant.now().epochSecond
+        fun snap(fiveUsed: Double, fiveReset: Long, weekUsed: Double, weekReset: Long) = UsageSnapshot(
+            System.currentTimeMillis(), "plus",
+            LimitGroup("codex", null, true, windows = listOf(
+                UsageWindow("primary", fiveUsed, 18_000, fiveReset),
+                UsageWindow("secondary", weekUsed, 604_800, weekReset),
+            )),
+        )
+        val before = snap(80.0, t, 60.0, t)
+        val after = snap(0.0, t + 18_000, 0.0, t + 604_800)
+        val settings = AppSettings(notifyReset = true, resetSound = true)
+        val (alerts, state) = app.codexusage.notify.ThresholdEvaluator.evaluate(before, after, settings, app.codexusage.data.NotificationState())
+        assertEquals(listOf(UsageAlert.Reset(WindowKind.FIVE_HOUR), UsageAlert.Reset(WindowKind.WEEKLY)), alerts)
+        // The same confirmed reset is never announced twice.
+        assertTrue(app.codexusage.notify.ThresholdEvaluator.evaluate(before, after, settings, state).first.isEmpty())
+        notifier.resetSound = true
+        notifier.post(alerts)
+        Thread.sleep(800)
+        for (id in listOf(102, 122)) {
+            val posted = active(id)
+            assertNotNull("reset notification $id", posted)
+            assertEquals(UsageNotifier.CHANNEL_RESET_SOUND, posted!!.notification.channelId)
+        }
+        assertNotNull(manager.getNotificationChannel(UsageNotifier.CHANNEL_RESET_SOUND).sound)
+    }
+
     @Test
     fun resetChannelsHaveIndependentSound() {
         val sound = manager.getNotificationChannel(UsageNotifier.CHANNEL_RESET_SOUND)

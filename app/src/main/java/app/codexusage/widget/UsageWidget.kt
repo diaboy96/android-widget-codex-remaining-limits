@@ -158,7 +158,7 @@ fun WidgetContent(model: WidgetModel, settings: AppSettings) {
                     WidgetLayout.ROW -> Unit
                 }
             } else {
-                MessageBody(model, palette)
+                MessageBody(model, palette, small = layout == WidgetLayout.COMPACT || layout == WidgetLayout.HORIZONTAL)
             }
         }
         // Drawn on top of the header so its 44 dp touch target does not take layout space.
@@ -178,14 +178,15 @@ private fun RowBody(model: WidgetModel, palette: WidgetPalette, width: Dp, pad: 
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (model.status != WidgetStatus.CONTENT) {
+            // One-row sizes get short messages; two lines of small text never clip.
             val text = when (model.status) {
-                WidgetStatus.SIGNED_OUT -> context.getString(R.string.widget_signed_out)
-                WidgetStatus.SESSION_EXPIRED -> context.getString(R.string.widget_session_expired)
-                WidgetStatus.NOT_CONFIGURED -> context.getString(R.string.widget_not_configured)
+                WidgetStatus.SIGNED_OUT -> context.getString(R.string.widget_signed_out_short)
+                WidgetStatus.SESSION_EXPIRED -> context.getString(R.string.widget_session_expired_short)
+                WidgetStatus.NOT_CONFIGURED -> context.getString(R.string.widget_not_configured_short)
                 WidgetStatus.NO_DATA -> model.error?.let { UsageText.shortError(context, it) } ?: context.getString(R.string.widget_no_data)
                 else -> context.getString(R.string.widget_loading)
             }
-            Text(text, style = TextStyle(color = palette.text, fontSize = 12.sp), maxLines = 1, modifier = GlanceModifier.defaultWeight())
+            Text(text, style = TextStyle(color = palette.text, fontSize = 11.sp), maxLines = 2, modifier = GlanceModifier.defaultWeight())
         } else {
             val gap = if (narrow) 6.dp else 10.dp
             val column = ((width - button - gap * 2) / 2).coerceAtLeast(30.dp)
@@ -479,9 +480,9 @@ private fun ColumnScope.DetailedBody(model: WidgetModel, palette: WidgetPalette,
 
 
 @Composable
-private fun ColumnScope.MessageBody(model: WidgetModel, palette: WidgetPalette) {
+private fun ColumnScope.MessageBody(model: WidgetModel, palette: WidgetPalette, small: Boolean) {
     val context = LocalContext.current
-    val (title, hint) = when (model.status) {
+    val (fullTitle, fullHint) = when (model.status) {
         WidgetStatus.LOADING -> context.getString(R.string.widget_loading) to null
         WidgetStatus.NOT_CONFIGURED -> context.getString(R.string.widget_not_configured) to context.getString(R.string.widget_open_app)
         WidgetStatus.SIGNED_OUT -> context.getString(R.string.widget_signed_out) to context.getString(R.string.widget_open_app)
@@ -493,6 +494,15 @@ private fun ColumnScope.MessageBody(model: WidgetModel, palette: WidgetPalette) 
         }
         WidgetStatus.CONTENT -> "" to null
     }
+    // Small sizes: short message, no hint, so nothing is clipped.
+    val title = if (!small) fullTitle else when (model.status) {
+        WidgetStatus.SIGNED_OUT -> context.getString(R.string.widget_signed_out_short)
+        WidgetStatus.SESSION_EXPIRED -> context.getString(R.string.widget_session_expired_short)
+        WidgetStatus.NOT_CONFIGURED -> context.getString(R.string.widget_not_configured_short)
+        WidgetStatus.NO_DATA -> model.error?.let { UsageText.shortError(context, it) } ?: context.getString(R.string.widget_no_data)
+        else -> fullTitle
+    }
+    val hint = if (small) null else fullHint
     Spacer(GlanceModifier.defaultWeight())
     Text(text = title, style = TextStyle(color = palette.text, fontSize = 13.sp, fontWeight = FontWeight.Medium), maxLines = 3)
     hint?.let {

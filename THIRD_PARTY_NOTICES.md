@@ -14,11 +14,22 @@ the app (Settings → Open-source licenses) and in `app/src/main/assets/licenses
 * Source code: https://github.com/openai/codex/tree/rust-v0.175.0
 * The binary is a separate program; this app runs it as a process and talks to it over its
   documented JSON-RPC interface. It is not linked into the app.
-* The binary statically includes Rust libraries under these licenses (per the project's
-  `codex-rs/deny.toml`): Apache-2.0, Apache-2.0 WITH LLVM-exception, MIT, BSD-2-Clause,
-  BSD-3-Clause, BSL-1.0, CC0-1.0, CDLA-Permissive-2.0, ISC, MIT-0, MPL-2.0, OpenSSL, Unicode-3.0,
-  Unlicense and Zlib.
-  The complete dependency list is `codex-rs/Cargo.lock` at the tag above.
+* The binary statically includes open-source Rust crates and vendored C libraries (e.g. OpenSSL,
+  libbzip2, SQLite). Their complete license and copyright notices, including the source-code
+  availability statement for MPL-2.0 components, are in
+  `app/src/main/assets/licenses/CODEX-THIRD-PARTY-LICENSES.txt` (shown in the app). The file is
+  generated from `codex-rs/Cargo.lock` at the release tag with
+  `scripts/licenses/generate-codex-notices.sh`; regenerate it whenever the Codex version changes.
+
+## How redistribution obligations are met
+
+| License family | Obligation | How it is met |
+|---|---|---|
+| Apache-2.0 (Codex, many crates, AndroidX, Kotlin) | Provide the license and NOTICE files; mark modifications | License and NOTICE texts bundled; Codex binary unmodified |
+| MIT, BSD-2/3-Clause, ISC, Zlib, BSL-1.0, 0BSD, Unicode-3.0, bzip2 | Reproduce copyright and license notice | All texts bundled in CODEX-THIRD-PARTY-LICENSES.txt |
+| MPL-2.0 (`option-ext`, `symphonia*`) | Tell recipients where the source code is available | Source URLs for the exact versions listed in the notices |
+| Dual licenses offering GPL/LGPL (`r-efi`, `self_cell`) | none (permissive alternative elected) | MIT / Apache-2.0 elected |
+| GPL-3.0 (this app) | Source available, license provided | Public repository; license bundled; Apache-2.0 is GPL-3.0 compatible, and Codex runs as a separate program |
 
 ## Android libraries
 
