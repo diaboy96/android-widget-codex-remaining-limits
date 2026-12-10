@@ -18,13 +18,17 @@ prompts, runs Codex tasks, redeems or buys credits, or changes account settings.
   The OpenAI session itself can additionally be revoked in ChatGPT → Settings → Security.
 * Codex's optional "remote control" feature is never enabled by the app (it requires an explicit
   pairing that the app does not perform).
+* Codex is started with a fixed `config.toml` that disables its analytics, feedback uploads,
+  metrics export, update checks and plugin sync. Verified: without a sign-in the App Server then
+  makes no outbound connections; sign-in reaches only `auth.openai.com`.
 
 ## Network
 
 * The app itself opens no internet connections. The App Server reaches OpenAI through a
   loopback-only HTTP CONNECT proxy in the app that:
   * listens on `127.0.0.1` only and requires a random per-run credential,
-  * tunnels only to `*.openai.com` and `*.chatgpt.com` on port 443 (everything else is refused),
+  * tunnels only to exactly `auth.openai.com` and `chatgpt.com` on port 443 (everything else is
+    refused),
   * lets Android resolve host names (the static binary has no resolver configuration on Android).
 * TLS is end-to-end between Codex and OpenAI, verified against Android's trusted CA certificates
   (exported to a PEM file for the binary). The proxy cannot read the traffic.

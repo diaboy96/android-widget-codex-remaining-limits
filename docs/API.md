@@ -186,16 +186,18 @@ per-product split and no shared-allowance label.
 
 ## Reference projects
 
-* [openai/codex](https://github.com/openai/codex) (Apache-2.0): the reference for every endpoint,
-  header and field. No code is copied.
+* [openai/codex](https://github.com/openai/codex) (Apache-2.0): the App Server binary is bundled
+  unmodified; its source is the reference for every method and field. No Codex code is copied
+  into this app's source.
 * guberm/Codex-Usage-Android and guberm/Codex-Usage-Chrome (MIT): reviewed for comparison. They
-  use the same flow with the Codex CLI client identifier bundled; this project deliberately does
-  not. No code is copied.
+  call the OAuth endpoints directly with the Codex CLI client identifier; this project instead
+  runs the official App Server. No code is copied.
 
 ## Verification status
 
 | Item | How it was verified |
 |---|---|
-| Endpoints, request bodies, encodings, headers | Codex source code; mock-server unit tests |
-| Response parsing, percentages, window classification | Fixtures modelled on Codex's own test fixtures; unit tests |
-| Live sign-in and live usage sync | **Not verified.** No permitted OAuth client is available. |
+| App Server protocol (`initialize`, `account/*`) | Official JSON schema; real device |
+| Rate-limit mapping, percentages, window classification | Unit tests with fixtures |
+| Live sign-in and live usage sync | Verified on a real Android 12 arm64 device |
+| Outbound hosts with the app's Codex configuration | Verified: none before sign-in; sign-in only `auth.openai.com` |

@@ -8,6 +8,8 @@
 | Instrumented tests on an Android 12 (API 31) phone (earlier build) | ✅ 5 tests |
 | Live sign-in and usage sync through the Codex App Server (Android 12 phone) | ✅ verified |
 | Manual refresh from the widget, widget-update background sync (Android 12 phone) | ✅ verified |
+| Codex outbound hosts with the app's `config.toml` (official x86_64 build on Linux, logging proxy) | ✅ none before sign-in; `account/login/start` reaches only `auth.openai.com` |
+| Release signing dry run with throwaway keys (`scripts/release`) | ✅ APK signed with app key, AAB with upload key; APK built from the AAB and re-signed like Play App Signing has the same certificate as the GitHub APK |
 
 Instrumented tests (`app/src/androidTest`):
 

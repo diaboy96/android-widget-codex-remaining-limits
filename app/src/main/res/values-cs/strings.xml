@@ -247,4 +247,6 @@
     <string name="settings_reset_notifications">Upozornit na obnovení limitu</string>
     <string name="settings_reset_sound">Přehrát zvuk při obnovení</string>
     <string name="settings_reset_hint">Odesílá se až po potvrzení obnovení od OpenAI. Platí nastavení hlasitosti a režimu Nerušit.</string>
+    <string name="open_source_licenses">Open-source licence</string>
+    <string name="action_close">Zavřít</string>
 </resources>

@@ -64,6 +64,8 @@ fun SettingsScreen(viewModel: MainViewModel, onBack: () -> Unit) {
     val context = LocalContext.current
     var confirmSignOut by rememberSaveable { mutableStateOf(false) }
     var permissionDenied by remember { mutableStateOf(false) }
+    var showLicenses by rememberSaveable { mutableStateOf(false) }
+    if (showLicenses) LicensesDialog { showLicenses = false }
 
     // The setting to switch on once notification permission is granted (Android 13+).
     var pendingEnable by remember { mutableStateOf<(suspend app.codexusage.data.SettingsRepository.() -> Unit)?>(null) }
@@ -212,6 +214,7 @@ fun SettingsScreen(viewModel: MainViewModel, onBack: () -> Unit) {
 
             SectionCard {
                 LabeledValue(stringResource(R.string.app_version), BuildConfig.VERSION_NAME)
+                TextButton(onClick = { showLicenses = true }) { Text(stringResource(R.string.open_source_licenses)) }
             }
         }
     }
@@ -254,4 +257,27 @@ private fun ThemePicker(current: ThemeMode, onSelect: (ThemeMode) -> Unit) {
             RadioRow(stringResource(label), current == mode) { onSelect(mode) }
         }
     }
+}
+
+/** Bundled license texts (app, Codex App Server with its NOTICE, third-party summary). */
+@Composable
+private fun LicensesDialog(onDismiss: () -> Unit) {
+    val context = LocalContext.current
+    val text = remember {
+        listOf("THIRD_PARTY_NOTICES.md", "CODEX-NOTICE.txt", "APACHE-2.0.txt", "GPL-3.0.txt").joinToString("\n\n────────\n\n") { name ->
+            runCatching { context.assets.open("licenses/$name").bufferedReader().use { it.readText() } }.getOrDefault("")
+        }
+    }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.open_source_licenses)) },
+        text = {
+            Text(
+                text,
+                style = MaterialTheme.typography.bodySmall,
+                modifier = Modifier.verticalScroll(rememberScrollState()),
+            )
+        },
+        confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_close)) } },
+    )
 }

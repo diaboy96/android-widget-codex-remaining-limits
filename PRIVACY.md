@@ -13,8 +13,14 @@ subscription. It is not affiliated with or endorsed by OpenAI.
 
 ## Where data goes
 
-* Data is exchanged **only between your device and OpenAI** (auth.openai.com, chatgpt.com), over
-  encrypted connections, and only to sign in and read your usage limits.
+* The app connects **only to OpenAI** (`auth.openai.com` for sign-in, `chatgpt.com` for reading
+  your usage), over encrypted connections. All other destinations are blocked inside the app.
+* To read your usage, the bundled Codex software sends OpenAI your sign-in token, your ChatGPT
+  account identifier and basic technical information (app name and version, operating system
+  and processor type). OpenAI processes this under its own privacy policy:
+  https://openai.com/policies/privacy-policy/
+* Codex's own analytics, feedback uploads, metrics, update checks and plugin downloads are
+  **switched off** in this app.
 * The developer runs **no server** and receives **no data**. There is no analytics, advertising,
   tracking, telemetry or crash reporting, and no data is sold or shared with anyone.
 

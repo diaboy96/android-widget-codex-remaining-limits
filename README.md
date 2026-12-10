@@ -62,31 +62,25 @@ Point Gradle at your SDK with `ANDROID_HOME` or a `local.properties` file contai
 
 On Windows, use `gradlew.bat` with the same arguments.
 
-Outputs:
-
-* `app/build/outputs/apk/debug/app-debug.apk` (installable, debug-signed)
-* `app/build/outputs/apk/release/app-release-unsigned.apk`, or `app-release.apk` when a signing
-  configuration is supplied
-
-Prebuilt artifacts:
-
 The first build downloads `codex-app-server` 0.175.0 (~92 MB) from the official GitHub release
-and verifies its SHA-256; the APK is therefore about 115 MB.
+and verifies its SHA-256. Debug output: `app/build/outputs/apk/debug/app-debug.apk`
+(debug-signed, for development only; it cannot be updated by release builds).
 
-* `dist/CodexUsage.apk`: installable, debug-signed build of this source
-* `dist/CodexUsage-release-unsigned.apk`: minified release build; sign it before installing
+### Release builds
 
-### Optional build settings
+Releases are signed with two keys kept outside the repository: an **app signing key** (GitHub
+APK and Google Play App Signing) and a separate **upload key** (Play uploads). Use the scripts;
+they ask for the passwords and never store them:
 
-All of these can be Gradle properties (`-P…` or `~/.gradle/gradle.properties`), entries in
-`local.properties`, or environment variables. None of them belong in version control.
+```bash
+scripts/release/create-signing-keys.sh   # once
+scripts/release/build-release.sh         # every release
+```
 
-| Property | Environment variable | Purpose |
-|---|---|---|
-| `codexUsage.release.storeFile` | `CODEX_USAGE_RELEASE_STORE_FILE` | Release keystore |
-| `codexUsage.release.storePassword` | `CODEX_USAGE_RELEASE_STORE_PASSWORD` | Keystore password |
-| `codexUsage.release.keyAlias` | `CODEX_USAGE_RELEASE_KEY_ALIAS` | Key alias |
-| `codexUsage.release.keyPassword` | `CODEX_USAGE_RELEASE_KEY_PASSWORD` | Key password |
+This produces `dist/UsageWidgetForCodex-<version>.apk` (GitHub Releases),
+`dist/UsageWidgetForCodex-<version>.aab` (Google Play) and a checksum file. Both channels share
+the app ID, version codes and signing certificate, so users can update across them. Full steps,
+including the Play Console setup: [docs/RELEASING.md](docs/RELEASING.md).
 
 ## Install the APK
 
@@ -97,12 +91,12 @@ All of these can be Gradle properties (`-P…` or `~/.gradle/gradle.properties`)
 2. Connect the phone and run:
 
    ```bash
-   adb install -r dist/CodexUsage.apk
+   adb install -r UsageWidgetForCodex-1.0.0.apk
    ```
 
 ### Directly on the phone (Android 8 and newer, including Android 12)
 
-1. Copy `CodexUsage.apk` to the phone (USB, cloud drive or e-mail to yourself).
+1. Download `UsageWidgetForCodex-<version>.apk` from GitHub Releases and copy it to the phone (USB, cloud drive or e-mail to yourself).
 2. Open it from the **Files** app or the browser's downloads.
 3. When Android asks, allow **Install unknown apps** for that app (Android 8+ asks per source:
    Settings → Apps → *Files* or *Chrome* → Install unknown apps → Allow).
@@ -149,19 +143,24 @@ widget still refreshes through the system's 30-minute widget update and on manua
 ## Documentation
 
 * [ARCHITECTURE.md](ARCHITECTURE.md): structure, data flow, concurrency
-* [SECURITY.md](SECURITY.md): credential handling and privacy
-* [docs/API.md](docs/API.md): endpoints, fields, semantics, verified limitations, Dot findings
+* [SECURITY.md](SECURITY.md): credential handling and network restrictions
+* [PRIVACY.md](PRIVACY.md): privacy policy
+* [docs/API.md](docs/API.md): Codex App Server integration and verified limitations
+* [docs/RELEASING.md](docs/RELEASING.md): signing keys, GitHub and Google Play releases
+* [docs/PLAY_STORE.md](docs/PLAY_STORE.md): Play listing, Data safety and content declarations
 * [docs/TEST_REPORT.md](docs/TEST_REPORT.md): build and test results
+* [RELEASE_NOTES.md](RELEASE_NOTES.md): release notes
 
 ## Privacy
 
-The app talks only to `auth.openai.com` and `chatgpt.com`. There is no backend, analytics,
-advertising, tracking or crash reporting. Tokens are encrypted with a hardware-backed key and
-excluded from backups. Sign-out deletes everything.
+The app talks only to `auth.openai.com` and `chatgpt.com`; Codex analytics and plugin downloads
+are disabled. There is no backend, analytics, advertising, tracking or crash reporting. Tokens are
+encrypted with a hardware-backed key and excluded from backups. Sign-out deletes everything.
 
 ## Licenses
 
-Third-party libraries: AndroidX, Kotlin, kotlinx.coroutines, kotlinx.serialization, OkHttp and
-Okio, all under the Apache License 2.0. The API integration is based on reading the
-Apache-2.0-licensed [openai/codex](https://github.com/openai/codex) source; no code is copied.
-ChatGPT and Codex are trademarks of OpenAI.
+This app is licensed under GPL-3.0 ([LICENSE](LICENSE)). It bundles the unmodified official
+Codex App Server (Apache-2.0, © OpenAI) and uses AndroidX, Kotlin and kotlinx libraries
+(Apache-2.0); see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The license texts are also
+available in the app under Settings → Open-source licenses. Not affiliated with, endorsed or
+sponsored by OpenAI. ChatGPT and Codex are trademarks of OpenAI.

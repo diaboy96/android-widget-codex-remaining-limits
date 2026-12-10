@@ -16,10 +16,10 @@ import java.util.Locale
  *
  * The App Server is a statically linked Linux binary; its resolver expects `/etc/resolv.conf`,
  * which Android does not have. Routing it through this proxy lets Android resolve host names.
- * The proxy only tunnels TLS to official OpenAI hosts and requires a random per-run credential,
+ * The proxy only tunnels TLS to the two OpenAI hosts needed (sign-in and usage) and requires a random per-run credential,
  * so other apps on the device cannot use it.
  */
-class LocalConnectProxy(private val allowedSuffixes: List<String> = DEFAULT_ALLOWED) : AutoCloseable {
+class LocalConnectProxy(private val allowedHosts: Set<String> = DEFAULT_ALLOWED) : AutoCloseable {
     // Explicit IPv4 loopback: on Android getLoopbackAddress() is ::1, but the proxy URL uses 127.0.0.1.
     private val server = ServerSocket().apply { bind(InetSocketAddress(InetAddress.getByAddress(byteArrayOf(127, 0, 0, 1)), 0)) }
     private val user = "codex"
@@ -57,7 +57,7 @@ class LocalConnectProxy(private val allowedSuffixes: List<String> = DEFAULT_ALLO
             if (parts.size < 2 || parts[0] != "CONNECT") return respond(output, "405 Method Not Allowed")
             val host = parts[1].substringBeforeLast(':').lowercase(Locale.ROOT).trim('[', ']')
             val port = parts[1].substringAfterLast(':').toIntOrNull() ?: return respond(output, "400 Bad Request")
-            if (port != 443 || allowedSuffixes.none { host == it || host.endsWith(".$it") }) {
+            if (port != 443 || host !in allowedHosts) {
                 AppLog.w("Blocked proxy request to $host:$port")
                 return respond(output, "403 Forbidden")
             }
@@ -109,6 +109,7 @@ class LocalConnectProxy(private val allowedSuffixes: List<String> = DEFAULT_ALLO
     }
 
     companion object {
-        val DEFAULT_ALLOWED = listOf("openai.com", "chatgpt.com")
+        /** Exactly the hosts needed for sign-in and usage reads; everything else is refused. */
+        val DEFAULT_ALLOWED = setOf("auth.openai.com", "chatgpt.com")
     }
 }
