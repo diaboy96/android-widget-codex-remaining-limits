@@ -66,9 +66,8 @@ class CodexRuntime(context: Context, private val cipher: SecretCipher) {
     private fun prepare() {
         codexHome.mkdirs()
         File(root, "tmp").mkdirs()
-        // Credentials go to a file in CODEX_HOME (no desktop keyring on Android).
-        val config = File(codexHome, "config.toml")
-        if (!config.exists()) config.writeText("cli_auth_credentials_store = \"file\"\n")
+        // Rewritten on every start so existing installs always get the current settings.
+        File(codexHome, "config.toml").writeText(CODEX_CONFIG)
         if (!authFile.exists() && vaultFile.isFile) {
             val plain = try {
                 cipher.decrypt(vaultFile.readBytes())
@@ -133,5 +132,28 @@ class CodexRuntime(context: Context, private val cipher: SecretCipher) {
     companion object {
         /** The official `codex-app-server` binary, packaged as a native library so Android allows executing it. */
         const val BINARY_NAME = "libcodex_app_server.so"
+
+        /**
+         * Codex settings for this read-only client. Verified against the codex-rs config schema:
+         * credentials in a file (no desktop keyring on Android); no analytics, feedback uploads,
+         * metrics export, update checks or plugin sync, so Codex only contacts OpenAI to sign in
+         * and to read usage.
+         */
+        private val CODEX_CONFIG = """
+            cli_auth_credentials_store = "file"
+            check_for_update_on_startup = false
+
+            [analytics]
+            enabled = false
+
+            [feedback]
+            enabled = false
+
+            [otel]
+            metrics_exporter = "none"
+
+            [features]
+            plugins = false
+        """.trimIndent() + "\n"
     }
 }

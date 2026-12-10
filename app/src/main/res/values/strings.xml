@@ -240,4 +240,6 @@
     <string name="settings_reset_notifications">Notify when a limit resets</string>
     <string name="settings_reset_sound">Play a sound for resets</string>
     <string name="settings_reset_hint">Sent only after OpenAI confirms the reset. Volume and Do Not Disturb settings apply.</string>
+    <string name="open_source_licenses">Open-source licenses</string>
+    <string name="action_close">Close</string>
 </resources>
