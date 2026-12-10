@@ -1,3 +1,5 @@
+import java.net.URI
+import java.security.MessageDigest
 import java.time.Duration
 import java.util.Properties
 
@@ -18,12 +20,51 @@ fun config(name: String, env: String): String? =
         ?: localProps.getProperty(name)?.takeIf { it.isNotBlank() }
         ?: System.getenv(env)?.takeIf { it.isNotBlank() }
 
-// OAuth public client identifier used for the device authorization flow.
-// Intentionally empty by default: see docs/API.md ("Authentication status").
-val oauthClientId: String = config("codexUsage.oauthClientId", "CODEX_USAGE_OAUTH_CLIENT_ID") ?: ""
-require(oauthClientId.matches(Regex("^[A-Za-z0-9_\\-]*$"))) { "Invalid codexUsage.oauthClientId" }
-
 val releaseStoreFile = config("codexUsage.release.storeFile", "CODEX_USAGE_RELEASE_STORE_FILE")
+
+// ---------------------------------------------------------------------------------------------
+// Official Codex App Server (open source, github.com/openai/codex), pinned and checksum-verified.
+// It is downloaded at build time, never committed, and packaged as lib*.so so Android may run it.
+// ---------------------------------------------------------------------------------------------
+val codexVersion = "0.175.0"
+val codexAsset = "codex-app-server-aarch64-unknown-linux-musl.tar.gz"
+val codexSha256 = "2ae27d3fbd936b7352471b06db56db12d8835faeabfb7228c548669542e4d9d3"
+val codexNativeDir = layout.buildDirectory.dir("codex-native")
+
+val fetchCodexAppServer by tasks.registering {
+    description = "Downloads and verifies the official codex-app-server $codexVersion for arm64."
+    val archive = layout.buildDirectory.file("codex-download/$codexVersion/$codexAsset")
+    val target = codexNativeDir.map { it.file("arm64-v8a/libcodex_app_server.so") }
+    inputs.property("sha256", codexSha256)
+    outputs.file(target)
+    doLast {
+        val archiveFile = archive.get().asFile
+        fun sha256(f: File): String = MessageDigest.getInstance("SHA-256").let { md ->
+            f.inputStream().use { input ->
+                val buf = ByteArray(1 shl 16)
+                while (true) { val n = input.read(buf); if (n < 0) break; md.update(buf, 0, n) }
+            }
+            md.digest().joinToString("") { "%02x".format(it) }
+        }
+        if (!archiveFile.isFile || sha256(archiveFile) != codexSha256) {
+            archiveFile.parentFile.mkdirs()
+            val url = "https://github.com/openai/codex/releases/download/rust-v$codexVersion/$codexAsset"
+            logger.lifecycle("Downloading $url")
+            URI(url).toURL().openStream().use { input -> archiveFile.outputStream().use { input.copyTo(it) } }
+        }
+        val actual = sha256(archiveFile)
+        check(actual == codexSha256) { "Checksum mismatch for $codexAsset: $actual" }
+        val out = target.get().asFile
+        out.parentFile.mkdirs()
+        val entry = project.tarTree(project.resources.gzip(archiveFile)).matching { include("codex-app-server*") }.singleFile
+        entry.copyTo(out, overwrite = true)
+        out.setExecutable(true)
+    }
+}
+
+tasks.matching { it.name.startsWith("merge") && it.name.endsWith("JniLibFolders") }.configureEach {
+    dependsOn(fetchCodexAppServer)
+}
 
 android {
     namespace = "app.codexusage"
@@ -38,7 +79,8 @@ android {
         versionCode = 1
         versionName = "1.0.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        buildConfigField("String", "OAUTH_CLIENT_ID", "\"$oauthClientId\"")
+        // The bundled official Codex App Server is an ARM64 Linux executable.
+        ndk { abiFilters += "arm64-v8a" }
     }
 
     signingConfigs {
@@ -80,7 +122,11 @@ android {
 
     packaging {
         resources.excludes += setOf("/META-INF/{AL2.0,LGPL2.1}", "/META-INF/LICENSE*", "/META-INF/NOTICE*")
+        // Native libraries must be extracted to disk so the App Server binary can be executed.
+        jniLibs.useLegacyPackaging = true
     }
+
+    sourceSets["main"].jniLibs.directories += codexNativeDir.get().asFile.path
 
     lint {
         abortOnError = true
@@ -115,14 +161,12 @@ dependencies {
     implementation(libs.androidx.browser)
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.kotlinx.serialization.json)
-    implementation(libs.okhttp)
 
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
 
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)
-    testImplementation(libs.okhttp.mockwebserver)
     testImplementation(libs.robolectric)
     testImplementation(libs.androidx.test.core)
     testImplementation(libs.androidx.test.ext.junit)

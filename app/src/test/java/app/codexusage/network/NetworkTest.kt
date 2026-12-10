@@ -50,19 +50,5 @@ class NetworkTest {
         assertTrue(ApiError.fromIo(ConnectException()) is ApiError.Offline)
         assertTrue(ApiError.fromIo(SocketTimeoutException()) is ApiError.Timeout)
         assertTrue(ApiError.fromIo(SSLHandshakeException("x")) is ApiError.Tls)
-        assertTrue(ApiError.fromIo(BlockedRequestException("x")) is ApiError.Blocked)
-    }
-
-    @Test
-    fun hostPolicy() {
-        HostPolicy.PRODUCTION.check("https", "chatgpt.com")
-        HostPolicy.PRODUCTION.check("https", "auth.openai.com")
-        for ((scheme, host) in listOf("http" to "chatgpt.com", "https" to "evil.example", "https" to "chatgpt.com.evil.example")) {
-            try {
-                HostPolicy.PRODUCTION.check(scheme, host)
-                fail("$scheme://$host should be blocked")
-            } catch (_: BlockedRequestException) {
-            }
-        }
     }
 }

@@ -37,7 +37,6 @@ sealed class ApiError(message: String, cause: Throwable? = null) : Exception(mes
         }
 
         fun fromIo(e: IOException): ApiError = when (e) {
-            is BlockedRequestException -> Blocked(e)
             is SocketTimeoutException -> Timeout(e)
             is UnknownHostException, is ConnectException, is NoRouteToHostException -> Offline(e)
             is SSLException -> Tls(e)
