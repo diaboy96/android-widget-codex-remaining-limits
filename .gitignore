@@ -17,3 +17,8 @@ captures/
 /dist/*.apk
 /dist/*.aab
 !/dist/.gitkeep
+# Release signing material must never be committed (keys live outside the repo anyway).
+*.zip
+pepk*.jar
+encryption_public_key.pem
+/dist/SHA256SUMS-*.txt
