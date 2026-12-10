@@ -1,10 +1,10 @@
-# Codex Usage
+# Usage widget for Codex
 
 A native Android app and home screen widget that shows the **remaining** usage of your
 ChatGPT/Codex subscription: the 5-hour and weekly Codex limits, exact reset times, countdowns,
 your plan and when the data was last refreshed.
 
-> **Unofficial.** Codex Usage is an independent project. It is not made, endorsed or supported
+> **Unofficial.** Usage widget for Codex is an independent project. It is not made, endorsed or supported
 > by OpenAI. It reads an undocumented OpenAI interface that can change at any time.
 
 > **How sign-in works.** The app bundles the official open-source Codex App Server
@@ -112,7 +112,7 @@ All of these can be Gradle properties (`-P…` or `~/.gradle/gradle.properties`)
 ## Add the widget
 
 1. Long-press an empty area of the home screen and choose **Widgets**.
-2. Find **Codex Usage**, then drag it to the home screen.
+2. Find **Usage widget for Codex**, then drag it to the home screen.
 3. Resize it by long-pressing the widget and dragging its handles: 2×2 shows just the
    percentages, 4×2 shows both limits side by side, 4×3 (default) adds reset countdowns, and
    4×4 or larger can also show additional limits (Settings → Widget).
@@ -134,7 +134,7 @@ turn on device code authorization for Codex. In a ChatGPT workspace, an admin ma
 it in workspace permissions. Then start sign-in again.
 
 **Xiaomi / POCO (MIUI):** MIUI blocks background jobs for sideloaded apps until "Autostart" is
-enabled (Settings → Apps → Codex Usage → Autostart; the app shows a shortcut). Without it the
+enabled (Settings → Apps → Usage widget for Codex → Autostart; the app shows a shortcut). Without it the
 widget still refreshes through the system's 30-minute widget update and on manual refresh.
 
 ## Usage notes

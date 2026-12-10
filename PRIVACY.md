@@ -1,6 +1,6 @@
-# Privacy policy — Codex Usage
+# Privacy policy — Usage widget for Codex
 
-Codex Usage is an unofficial app that shows the remaining usage limits of your own ChatGPT / Codex
+Usage widget for Codex is an unofficial app that shows the remaining usage limits of your own ChatGPT / Codex
 subscription. It is not affiliated with or endorsed by OpenAI.
 
 ## What the app processes

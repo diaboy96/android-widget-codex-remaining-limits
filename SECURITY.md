@@ -1,6 +1,6 @@
 # Security
 
-Codex Usage is a read-only client. It shows Codex usage limits and nothing else: it never sends
+Usage widget for Codex is a read-only client. It shows Codex usage limits and nothing else: it never sends
 prompts, runs Codex tasks, redeems or buys credits, or changes account settings.
 
 ## Sign-in and credentials

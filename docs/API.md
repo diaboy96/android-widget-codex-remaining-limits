@@ -1,6 +1,6 @@
 # API integration
 
-Codex Usage talks to two OpenAI hosts only: `auth.openai.com` (sign-in, token refresh,
+Usage widget for Codex talks to two OpenAI hosts only: `auth.openai.com` (sign-in, token refresh,
 revocation) and `chatgpt.com` (usage). Neither interface is a documented public API. Both are
 internal interfaces used by OpenAI's own Codex clients and may change without notice.
 

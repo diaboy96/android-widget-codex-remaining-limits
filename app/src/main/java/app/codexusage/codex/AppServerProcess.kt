@@ -175,7 +175,7 @@ class AppServerProcess private constructor(private val process: Process) : Close
                             "clientInfo",
                             buildJsonObject {
                                 put("name", "codex_usage_android")
-                                put("title", "Codex Usage")
+                                put("title", "Usage widget for Codex")
                                 put("version", clientVersion)
                             },
                         )
