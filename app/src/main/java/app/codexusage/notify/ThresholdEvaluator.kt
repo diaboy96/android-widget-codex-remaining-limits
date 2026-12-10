@@ -31,6 +31,7 @@ object ThresholdEvaluator {
     ): Pair<List<UsageAlert>, NotificationState> {
         val alerts = mutableListOf<UsageAlert>()
         val sent = mutableMapOf<String, Set<Int>>()
+        val resets = state.notifiedResets.toMutableMap()
         for (kind in TRACKED) {
             val window = current.window(kind) ?: continue
             val remaining = window.remainingPercent ?: continue
@@ -48,12 +49,18 @@ object ThresholdEvaluator {
                 val worst = newly.min()
                 alerts += if (remaining <= 0.0) UsageAlert.Exhausted(kind) else UsageAlert.Low(kind, display, worst)
             }
-            if (settings.notificationsEnabled && settings.notifyReset) {
-                val before = previous?.window(kind)
-                if (before != null && isConfirmedReset(before, window)) alerts += UsageAlert.Reset(kind)
+            // Reset alerts are independent of the low-usage alerts and fire once per new period.
+            val before = previous?.window(kind)
+            if (before != null && isConfirmedReset(before, window)) {
+                val period = window.resetAtEpochSec ?: 0
+                val announced = resets[kind.name]
+                if (announced == null || kotlin.math.abs(announced - period) > RESET_SLACK_SEC) {
+                    if (settings.notifyReset) alerts += UsageAlert.Reset(kind)
+                    resets[kind.name] = period
+                }
             }
         }
-        return alerts to state.copy(sentThresholds = sent)
+        return alerts to state.copy(sentThresholds = sent, notifiedResets = resets)
     }
 
     /**

@@ -20,7 +20,8 @@ import java.util.Locale
  * so other apps on the device cannot use it.
  */
 class LocalConnectProxy(private val allowedSuffixes: List<String> = DEFAULT_ALLOWED) : AutoCloseable {
-    private val server = ServerSocket().apply { bind(InetSocketAddress(InetAddress.getLoopbackAddress(), 0)) }
+    // Explicit IPv4 loopback: on Android getLoopbackAddress() is ::1, but the proxy URL uses 127.0.0.1.
+    private val server = ServerSocket().apply { bind(InetSocketAddress(InetAddress.getByAddress(byteArrayOf(127, 0, 0, 1)), 0)) }
     private val user = "codex"
     private val secret = ByteArray(24).also { SecureRandom().nextBytes(it) }.let { Base64.getUrlEncoder().withoutPadding().encodeToString(it) }
     private val expectedAuth = "Basic " + Base64.getEncoder().encodeToString("$user:$secret".toByteArray())
@@ -51,6 +52,7 @@ class LocalConnectProxy(private val allowedSuffixes: List<String> = DEFAULT_ALLO
             val parts = lines.first().split(" ")
             val auth = lines.drop(1).firstOrNull { it.lowercase(Locale.ROOT).startsWith("proxy-authorization:") }
                 ?.substringAfter(':')?.trim()
+            if (app.codexusage.BuildConfig.DEBUG) AppLog.d("proxy: ${parts.take(2)} auth=${auth != null}")
             if (auth != expectedAuth) return respond(output, "407 Proxy Authentication Required")
             if (parts.size < 2 || parts[0] != "CONNECT") return respond(output, "405 Method Not Allowed")
             val host = parts[1].substringBeforeLast(':').lowercase(Locale.ROOT).trim('[', ']')
@@ -61,7 +63,8 @@ class LocalConnectProxy(private val allowedSuffixes: List<String> = DEFAULT_ALLO
             }
             val upstream = try {
                 Socket().apply { connect(InetSocketAddress(host, port), 15_000) }
-            } catch (_: Exception) {
+            } catch (e: Exception) {
+                AppLog.w("Proxy could not reach $host", e)
                 return respond(output, "502 Bad Gateway")
             }
             upstream.use { up ->

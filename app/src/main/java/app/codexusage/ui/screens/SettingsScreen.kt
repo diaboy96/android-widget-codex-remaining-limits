@@ -65,20 +65,32 @@ fun SettingsScreen(viewModel: MainViewModel, onBack: () -> Unit) {
     var confirmSignOut by rememberSaveable { mutableStateOf(false) }
     var permissionDenied by remember { mutableStateOf(false) }
 
+    // The setting to switch on once notification permission is granted (Android 13+).
+    var pendingEnable by remember { mutableStateOf<(suspend app.codexusage.data.SettingsRepository.() -> Unit)?>(null) }
     val permissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-        if (granted) viewModel.update { setNotificationsEnabled(true) } else permissionDenied = true
+        val action = pendingEnable
+        pendingEnable = null
+        if (granted && action != null) viewModel.update(action) else if (!granted) permissionDenied = true
     }
 
-    fun enableNotifications(enable: Boolean) {
+    /** Applies [on] when enabling, after asking for notification permission if needed; [off] otherwise. */
+    fun withPermission(enable: Boolean, on: suspend app.codexusage.data.SettingsRepository.() -> Unit, off: suspend app.codexusage.data.SettingsRepository.() -> Unit) {
         if (!enable) {
-            viewModel.update { setNotificationsEnabled(false) }
+            viewModel.update(off)
             return
         }
         val needsPermission = Build.VERSION.SDK_INT >= 33 &&
             ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
-        if (needsPermission) permissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
-        else viewModel.update { setNotificationsEnabled(true) }
+        if (needsPermission) {
+            pendingEnable = on
+            permissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+        } else {
+            viewModel.update(on)
+        }
     }
+
+    fun enableNotifications(enable: Boolean) =
+        withPermission(enable, { setNotificationsEnabled(true) }, { setNotificationsEnabled(false) })
 
     if (confirmSignOut) {
         AlertDialog(
@@ -140,12 +152,24 @@ fun SettingsScreen(viewModel: MainViewModel, onBack: () -> Unit) {
 
             SectionTitle(stringResource(R.string.settings_notifications))
             SectionCard {
+                SwitchRow(stringResource(R.string.settings_status_notification), s.statusNotification) { v ->
+                    withPermission(v, { setStatusNotification(true) }, { setStatusNotification(false) })
+                }
+                Hint(stringResource(R.string.settings_status_notification_hint))
+                SwitchRow(stringResource(R.string.settings_reset_notifications), s.notifyReset) { v ->
+                    withPermission(v, { setNotifyReset(true) }, { setNotifyReset(false) })
+                }
+                if (s.notifyReset) {
+                    SwitchRow(stringResource(R.string.settings_reset_sound), s.resetSound) { v -> viewModel.update { setResetSound(v) } }
+                }
+                Hint(stringResource(R.string.settings_reset_hint))
+            }
+            SectionCard {
                 SwitchRow(stringResource(R.string.settings_notifications_enable), s.notificationsEnabled) { enableNotifications(it) }
                 if (permissionDenied) Hint(stringResource(R.string.settings_notifications_denied))
                 if (s.notificationsEnabled) {
                     SwitchRow(stringResource(R.string.settings_notify_five_hour), s.notifyFiveHour) { v -> viewModel.update { setNotifyFiveHour(v) } }
                     SwitchRow(stringResource(R.string.settings_notify_weekly), s.notifyWeekly) { v -> viewModel.update { setNotifyWeekly(v) } }
-                    SwitchRow(stringResource(R.string.settings_notify_reset), s.notifyReset) { v -> viewModel.update { setNotifyReset(v) } }
                     SwitchRow(stringResource(R.string.settings_notify_auth), s.notifyAuth) { v -> viewModel.update { setNotifyAuth(v) } }
                     Text(stringResource(R.string.settings_thresholds), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 8.dp))
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

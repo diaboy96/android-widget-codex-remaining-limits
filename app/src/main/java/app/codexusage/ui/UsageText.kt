@@ -73,9 +73,10 @@ object UsageText {
         else -> null
     }
 
-    fun duration(context: Context, c: Countdown.Remaining): String = when {
-        c.days > 0 && c.hours == 0L -> context.getString(R.string.duration_days, c.days)
-        c.days > 0 -> context.getString(R.string.duration_days_hours, c.days, c.hours)
+    fun duration(context: Context, c: Countdown.Remaining, compact: Boolean = false): String = when {
+        c.days > 0 && compact -> if (c.hours == 0L) context.getString(R.string.duration_days, c.days)
+        else context.getString(R.string.duration_days_hours, c.days, c.hours)
+        c.days > 0 -> context.getString(R.string.duration_days_hours_minutes, c.days, c.hours, c.minutes)
         c.hours > 0 && c.minutes == 0L -> context.getString(R.string.duration_hours, c.hours)
         c.hours > 0 -> context.getString(R.string.duration_hours_minutes, c.hours, c.minutes)
         else -> context.getString(R.string.duration_minutes, c.minutes)
@@ -95,6 +96,13 @@ object UsageText {
     private fun spokenCountdown(context: Context, countdown: Countdown): String =
         if (countdown is Countdown.Remaining) context.getString(R.string.reset_in, spokenDuration(context, countdown))
         else countdown(context, countdown)
+
+    /** Short countdown for narrow widget columns ("↻ 1 h 56 min"); the reset time passing is still explicit. */
+    fun shortCountdown(context: Context, countdown: Countdown): String = when (countdown) {
+        is Countdown.Remaining -> context.getString(R.string.reset_in_short, duration(context, countdown, compact = true))
+        Countdown.LessThanMinute -> context.getString(R.string.reset_in_short, context.getString(R.string.duration_less_than_minute))
+        else -> countdown(context, countdown)
+    }
 
     fun countdown(context: Context, countdown: Countdown): String = when (countdown) {
         is Countdown.Remaining -> context.getString(R.string.reset_in, duration(context, countdown))

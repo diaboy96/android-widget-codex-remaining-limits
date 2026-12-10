@@ -30,6 +30,10 @@ data class AppSettings(
     val notifyWeekly: Boolean = true,
     val notifyReset: Boolean = false,
     val notifyAuth: Boolean = true,
+    /** Sound for confirmed limit resets (separate channel; system volume and DND still apply). */
+    val resetSound: Boolean = true,
+    /** Optional ongoing notification with both limits and local countdowns. */
+    val statusNotification: Boolean = false,
     val thresholds: Set<Int> = DEFAULT_THRESHOLDS,
 ) {
     companion object {
@@ -55,6 +59,8 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
         val notifyWeekly = booleanPreferencesKey("notify_weekly")
         val notifyReset = booleanPreferencesKey("notify_reset")
         val notifyAuth = booleanPreferencesKey("notify_auth")
+        val resetSound = booleanPreferencesKey("reset_sound")
+        val statusNotification = booleanPreferencesKey("status_notification")
         val thresholds = stringSetPreferencesKey("thresholds")
         val accountEmail = stringPreferencesKey("account_email")
         val accountPlan = stringPreferencesKey("account_plan")
@@ -100,6 +106,8 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
             notifyWeekly = p[Keys.notifyWeekly] ?: d.notifyWeekly,
             notifyReset = p[Keys.notifyReset] ?: d.notifyReset,
             notifyAuth = p[Keys.notifyAuth] ?: d.notifyAuth,
+            resetSound = p[Keys.resetSound] ?: d.resetSound,
+            statusNotification = p[Keys.statusNotification] ?: d.statusNotification,
             thresholds = p[Keys.thresholds]?.mapNotNull { it.toIntOrNull() }?.filter { it in 0..100 }?.toSet() ?: d.thresholds,
         )
     }
@@ -123,6 +131,8 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
     suspend fun setNotifyWeekly(enabled: Boolean) = store.edit { it[Keys.notifyWeekly] = enabled }
     suspend fun setNotifyReset(enabled: Boolean) = store.edit { it[Keys.notifyReset] = enabled }
     suspend fun setNotifyAuth(enabled: Boolean) = store.edit { it[Keys.notifyAuth] = enabled }
+    suspend fun setResetSound(enabled: Boolean) = store.edit { it[Keys.resetSound] = enabled }
+    suspend fun setStatusNotification(enabled: Boolean) = store.edit { it[Keys.statusNotification] = enabled }
     suspend fun setThresholds(values: Set<Int>) =
         store.edit { p -> p[Keys.thresholds] = values.filter { it in 0..100 }.map { it.toString() }.toSet() }
 }
