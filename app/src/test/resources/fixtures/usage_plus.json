@@ -1,0 +1,34 @@
+{
+  "user_id": "user-TEST000000000000",
+  "account_id": "00000000-0000-4000-8000-000000000001",
+  "email": "user@example.com",
+  "plan_type": "plus",
+  "rate_limit": {
+    "allowed": true,
+    "limit_reached": false,
+    "primary_window": {
+      "used_percent": 22,
+      "limit_window_seconds": 18000,
+      "reset_after_seconds": 9240,
+      "reset_at": 1765375200
+    },
+    "secondary_window": {
+      "used_percent": 64,
+      "limit_window_seconds": 604800,
+      "reset_after_seconds": 302400,
+      "reset_at": 1765668360
+    }
+  },
+  "credits": {
+    "has_credits": false,
+    "unlimited": false,
+    "balance": "0",
+    "approx_local_messages": [0, 0],
+    "approx_cloud_messages": [0, 0]
+  },
+  "spend_control": { "reached": false },
+  "additional_rate_limits": null,
+  "rate_limit_reached_type": null,
+  "rate_limit_reset_credits": { "available_count": 0 },
+  "rate_limit_upsell": null
+}

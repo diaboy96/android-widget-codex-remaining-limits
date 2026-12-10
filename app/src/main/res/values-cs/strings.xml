@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">Zbývající 5hodinový a týdenní limit Codexu</string>
+    <string name="widget_title">Využití Codexu</string>
+    <string name="widget_title_short">Codex</string>
+
+    <!-- Usage windows -->
+    <string name="window_five_hour">5hodinový limit</string>
+    <string name="window_weekly">Týdenní limit</string>
+    <string name="window_daily">Denní limit</string>
+    <string name="window_monthly">Měsíční limit</string>
+    <string name="window_unknown">Limit využití</string>
+    <string name="window_short_five_hour">5 h</string>
+    <string name="window_short_weekly">Týden</string>
+    <plurals name="window_hours">
+        <item quantity="one">%dhodinový limit</item>
+        <item quantity="few">%dhodinový limit</item>
+        <item quantity="many">%dhodinový limit</item>
+        <item quantity="other">%dhodinový limit</item>
+    </plurals>
+    <plurals name="window_days">
+        <item quantity="one">%ddenní limit</item>
+        <item quantity="few">%ddenní limit</item>
+        <item quantity="many">%ddenní limit</item>
+        <item quantity="other">%ddenní limit</item>
+    </plurals>
+    <string name="bucket_with_window">%1$s · %2$s</string>
+
+    <!-- Values and states -->
+    <string name="percent_value">%1$d %%</string>
+    <string name="percent_below_one">&lt;1 %</string>
+    <string name="percent_remaining_value">zbývá %1$d %%</string>
+    <string name="remaining_suffix">zbývá</string>
+    <string name="cd_remaining">zbývá %1$s</string>
+    <string name="status_exhausted">Vyčerpáno</string>
+    <string name="level_low">Dochází</string>
+    <string name="status_not_in_plan">Není v tarifu</string>
+    <string name="status_not_in_plan_detail">Server tento limit pro váš tarif neuvádí.</string>
+    <string name="status_unavailable">Není k dispozici</string>
+    <string name="status_unavailable_detail">Server tuto hodnotu neposlal.</string>
+    <string name="status_unlimited">Neomezeno</string>
+    <string name="plan_unknown">Neznámý tarif</string>
+
+    <!-- Time -->
+    <string name="reset_in">Obnovení za %1$s</string>
+    <string name="reset_at">Obnoví se %1$s</string>
+    <string name="reset_pending">Čas obnovení nastal · čeká se na aktualizaci</string>
+    <string name="reset_unknown">Čas obnovení neznámý</string>
+    <string name="reset_pending_banner">Limit dosáhl času obnovení. Nové hodnoty se zobrazí po další úspěšné aktualizaci.</string>
+    <string name="duration_days">%1$d d</string>
+    <string name="duration_hours">%1$d h</string>
+    <string name="duration_days_hours">%1$d d %2$d h</string>
+    <string name="duration_hours_minutes">%1$d h %2$d min</string>
+    <string name="duration_minutes">%1$d min</string>
+    <string name="duration_less_than_minute">&lt;1 min</string>
+    <plurals name="spoken_days">
+        <item quantity="one">%d den</item>
+        <item quantity="few">%d dny</item>
+        <item quantity="many">%d dne</item>
+        <item quantity="other">%d dní</item>
+    </plurals>
+    <plurals name="spoken_hours">
+        <item quantity="one">%d hodina</item>
+        <item quantity="few">%d hodiny</item>
+        <item quantity="many">%d hodiny</item>
+        <item quantity="other">%d hodin</item>
+    </plurals>
+    <plurals name="spoken_minutes">
+        <item quantity="one">%d minuta</item>
+        <item quantity="few">%d minuty</item>
+        <item quantity="many">%d minuty</item>
+        <item quantity="other">%d minut</item>
+    </plurals>
+    <string name="updated_at">Aktualizováno %1$s</string>
+    <string name="never">Nikdy</string>
+    <plurals name="minutes_value">
+        <item quantity="one">%d minuta</item>
+        <item quantity="few">%d minuty</item>
+        <item quantity="many">%d minuty</item>
+        <item quantity="other">%d minut</item>
+    </plurals>
+
+    <!-- Sync states -->
+    <string name="state_refreshing">Aktualizace…</string>
+    <string name="state_stale">Neaktuální</string>
+    <string name="state_stale_detail">Data mohou být zastaralá. Aktualizujte stažením dolů.</string>
+    <string name="state_offline">Offline</string>
+    <string name="state_update_failed">Aktualizace selhala</string>
+    <string name="state_signed_out_short">Nutné přihlášení</string>
+    <string name="showing_last_data">Zobrazují se poslední uložená data.</string>
+    <string name="sync_success">Využití aktualizováno</string>
+    <string name="sync_up_to_date">Data jsou aktuální</string>
+
+    <!-- Errors -->
+    <string name="error_offline">Chybí připojení k internetu.</string>
+    <string name="error_timeout">Vypršel časový limit požadavku. Zkontrolujte připojení a zkuste to znovu.</string>
+    <string name="error_tls">Nepodařilo se navázat zabezpečené spojení s OpenAI.</string>
+    <string name="error_session_expired">Platnost přihlášení vypršela. Přihlaste se znovu.</string>
+    <string name="error_forbidden">Přístup odepřen (HTTP 403). Váš účet nebo pracovní prostor nemusí zahrnovat Codex.</string>
+    <string name="error_not_found">Data o využití nebyla nalezena (HTTP 404). Neoficiální rozhraní se mohlo změnit.</string>
+    <string name="error_rate_limited">Příliš mnoho požadavků. Aplikace před dalším pokusem počká.</string>
+    <string name="error_server">Chyba služby OpenAI (HTTP %1$d). Aplikace to zkusí znovu později.</string>
+    <string name="error_http">Neočekávaná odpověď serveru (HTTP %1$d).</string>
+    <string name="error_schema">Odpověď s údaji o využití má neočekávaný formát. Neoficiální rozhraní se mohlo změnit.</string>
+    <string name="error_secure_storage">Zabezpečené úložiště zařízení nešlo přečíst, proto byla uložená přihlašovací data odstraněna. Přihlaste se prosím znovu.</string>
+    <string name="error_not_signed_in">Nejste přihlášeni.</string>
+    <string name="error_blocked">Požadavek na neočekávanou adresu byl zablokován.</string>
+    <string name="error_unknown">Něco se pokazilo. Zkuste to později.</string>
+    <string name="storage_error_title">Přihlašovací data byla smazána</string>
+
+    <!-- Widget -->
+    <string name="widget_loading">Načítání…</string>
+    <string name="widget_loading_usage">Načítání využití…</string>
+    <string name="widget_not_configured">Přihlášení není v tomto sestavení dostupné</string>
+    <string name="widget_signed_out">Přihlaste se a zobrazte si využití</string>
+    <string name="widget_session_expired">Přihlášení vypršelo</string>
+    <string name="widget_sign_in_again">Klepnutím se znovu přihlásíte</string>
+    <string name="widget_open_app">Klepnutím otevřete Codex Usage</string>
+    <string name="widget_no_data">Zatím žádná data</string>
+    <string name="widget_tap_refresh">Klepnutím na Obnovit načtete data</string>
+
+    <!-- Actions -->
+    <string name="action_refresh">Obnovit</string>
+    <string name="action_back">Zpět</string>
+    <string name="action_cancel">Zrušit</string>
+    <string name="action_retry">Zkusit znovu</string>
+    <string name="action_ok">OK</string>
+    <string name="action_sign_out">Odhlásit se</string>
+    <string name="action_remove_account">Odebrat účet</string>
+
+    <!-- Dashboard -->
+    <string name="signed_in_as">Přihlášený účet: %1$s</string>
+    <string name="workspace_id">Účet %1$s</string>
+    <string name="no_data_yet">Zatím žádná data. Aktualizujte stažením dolů.</string>
+    <string name="dot_title">Dot</string>
+    <string name="additional_limits">Další limity</string>
+    <string name="account_allowances">Kredity a stav účtu</string>
+    <string name="credits">Kredity</string>
+    <string name="credits_none">Žádné</string>
+    <string name="reset_credits">Dostupná uložená obnovení</string>
+    <string name="spend_limit">Limit útraty pracovního prostoru</string>
+    <string name="spend_limit_reached">Limit útraty pracovního prostoru byl dosažen.</string>
+    <string name="reached_rate_limit">Byl dosažen limit využití.</string>
+    <string name="reached_credits_depleted">Kredity pracovního prostoru jsou vyčerpány.</string>
+    <string name="reached_workspace_limit">Byl dosažen limit využití pracovního prostoru.</string>
+    <string name="reached_generic">Byl dosažen limit.</string>
+    <string name="last_successful_refresh">Poslední úspěšná aktualizace</string>
+    <string name="last_attempt">Poslední pokus</string>
+    <string name="sync_interval">Aktualizace na pozadí</string>
+    <string name="open_official_dashboard">Otevřít oficiální stránku využití</string>
+    <string name="signed_out_title">Přihlášení</string>
+    <string name="signed_out_body">Přihlaste se účtem ChatGPT a zobrazte si zbývající využití Codexu. Přihlášení probíhá na oficiálním webu OpenAI.</string>
+    <string name="session_expired_title">Přihlášení vypršelo</string>
+    <string name="session_expired_body">OpenAI tuto relaci ukončilo, například po změně hesla nebo odhlášení jinde. Pro pokračování se přihlaste znovu.</string>
+    <string name="sign_in_again">Přihlásit znovu</string>
+    <string name="not_configured_title">Přihlášení není dostupné</string>
+    <string name="not_configured_body">Toto sestavení nemá nastaveného OAuth klienta, a proto se nemůže přihlásit k OpenAI. OpenAI nezveřejnilo registraci klienta, která by aplikacím třetích stran povolovala číst využití Codexu. Podrobnosti najdete v README a docs/API.md.</string>
+    <string name="not_signed_in">Nepřihlášeno</string>
+
+    <!-- Sign-in -->
+    <string name="sign_in_title">Přihlásit přes ChatGPT</string>
+    <string name="sign_in_intro">Přístup schválíte na oficiálním webu OpenAI. Aplikace vaše heslo nikdy neuvidí.</string>
+    <string name="sign_in_steps">1. Klepněte na Zahájit přihlášení a získejte jednorázový kód.\n2. Otevřete stránku OpenAI a přihlaste se včetně případného ověření.\n3. Zadejte zde zobrazený kód.\n4. Vraťte se do aplikace; přihlášení bude pokračovat automaticky.</string>
+    <string name="sign_in_privacy">Aplikace pouze čte limity využití. Nemůže posílat dotazy, spouštět úlohy, kupovat kredity ani měnit nastavení účtu.</string>
+    <string name="device_auth_enable_title">Pokud je přihlášení odmítnuto</string>
+    <string name="device_auth_enable_body">Přihlášení kódem zařízení může být nutné nejdřív povolit: v ChatGPT otevřete Nastavení → Zabezpečení a zapněte autorizaci kódem zařízení pro Codex. Členové pracovního prostoru mohou potřebovat povolení od správce v oprávněních pracovního prostoru.</string>
+    <string name="sign_in_start">Zahájit přihlášení</string>
+    <string name="sign_in_requesting">Získávání přihlašovacího kódu…</string>
+    <string name="sign_in_finishing">Dokončování přihlášení…</string>
+    <string name="sign_in_step_open">Otevřete přihlašovací stránku OpenAI a přihlaste se:</string>
+    <string name="sign_in_open_page">Otevřít přihlašovací stránku</string>
+    <string name="sign_in_step_code">Poté zadejte tento jednorázový kód:</string>
+    <string name="sign_in_code_label">Přihlašovací kód</string>
+    <string name="sign_in_copy_code">Kopírovat kód</string>
+    <string name="sign_in_code_warning">Kód zadávejte jen tehdy, pokud jste přihlášení zahájili v této aplikaci. Nikdy ho nikomu nesdělujte.</string>
+    <string name="sign_in_waiting">Čeká se na schválení…</string>
+    <string name="sign_in_expires_in">Platnost kódu vyprší za %1$s</string>
+    <string name="sign_in_failed">Přihlášení selhalo</string>
+    <string name="open_security_settings">Otevřít nastavení zabezpečení ChatGPT</string>
+    <string name="login_error_device_disabled">Přihlášení kódem zařízení není pro tento účet nebo klienta dostupné. Povolte autorizaci kódem zařízení v nastavení zabezpečení ChatGPT a zkuste to znovu.</string>
+    <string name="login_error_expired">Platnost kódu vypršela dřív, než byl schválen. Začněte znovu a získejte nový kód.</string>
+    <string name="login_error_network">Nepodařilo se spojit s OpenAI. Zkontrolujte připojení k internetu.</string>
+    <string name="login_error_rate_limited">Příliš mnoho pokusů. Počkejte několik minut a zkuste to znovu.</string>
+    <string name="login_error_server">Přihlašovací služba OpenAI je dočasně nedostupná.</string>
+    <string name="login_error_rejected">OpenAI požadavek na přihlášení odmítlo.</string>
+    <string name="login_error_invalid">OpenAI vrátilo neočekávanou odpověď při přihlášení.</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Nastavení</string>
+    <string name="settings_sync">Synchronizace</string>
+    <string name="settings_sync_hint">Android může aktualizace na pozadí kvůli úspoře baterie odložit, takže mohou přijít později než ve zvoleném intervalu.</string>
+    <string name="settings_appearance">Vzhled</string>
+    <string name="settings_app_theme">Motiv aplikace</string>
+    <string name="settings_widget_theme">Motiv widgetu</string>
+    <string name="settings_widget_dynamic_hint">Barvy tapety se použijí jen s motivem widgetu Podle systému.</string>
+    <string name="theme_system">Podle systému</string>
+    <string name="theme_light">Světlý</string>
+    <string name="theme_dark">Tmavý</string>
+    <string name="settings_dynamic_color">Použít barvy tapety</string>
+    <string name="settings_show_additional">Zobrazit další limity</string>
+    <string name="settings_show_dot">Zobrazit informace o Dot</string>
+    <string name="settings_show_dot_hint">Dot se zobrazí, jen pokud OpenAI uvádí samostatný měřitelný limit pro Dot.</string>
+    <string name="settings_widget">Widget</string>
+    <string name="settings_widget_dynamic">Widget používá barvy tapety</string>
+    <string name="settings_widget_additional">Zobrazit další limity na velkých widgetech</string>
+    <string name="settings_widget_hint">Pro zobrazení dalších limitů zvětšete widget na 4×4 nebo víc.</string>
+    <string name="settings_notifications">Oznámení</string>
+    <string name="settings_notifications_enable">Povolit oznámení</string>
+    <string name="settings_notifications_denied">Oprávnění k oznámením bylo zamítnuto. Můžete ho povolit v nastavení Androidu.</string>
+    <string name="settings_notify_five_hour">Upozornění na 5hodinový limit</string>
+    <string name="settings_notify_weekly">Upozornění na týdenní limit</string>
+    <string name="settings_notify_reset">Upozornit na obnovení limitu</string>
+    <string name="settings_notify_auth">Upozornit na vypršení přihlášení</string>
+    <string name="settings_thresholds">Upozornit, když zbývající využití klesne na</string>
+    <string name="settings_thresholds_hint">Každý práh upozorní jen jednou za období limitu. 0 % znamená vyčerpaný limit.</string>
+    <string name="settings_account">Účet</string>
+    <string name="account_email">E-mail</string>
+    <string name="account_plan">Tarif</string>
+    <string name="settings_privacy">Soukromí a zabezpečení</string>
+    <string name="privacy_summary">Data putují jen mezi tímto zařízením a OpenAI. Přihlašovací data jsou šifrována hardwarově chráněným klíčem a vyloučena ze záloh. Žádná analytika, reklamy ani sledování.</string>
+    <string name="app_version">Verze</string>
+    <string name="sign_out_confirm_title">Odhlásit se?</string>
+    <string name="sign_out_confirm_body">Aplikace podle možností zneplatní relaci a smaže ze zařízení všechna uložená přihlašovací data i data o využití.</string>
+
+    <!-- About -->
+    <string name="about_title">O aplikaci</string>
+    <string name="about_unofficial">Codex Usage je neoficiální nezávislá aplikace. Není vytvořena, schválena ani podporována společností OpenAI. ChatGPT a Codex jsou ochranné známky OpenAI.</string>
+    <string name="about_data_sources">Odkud data pocházejí</string>
+    <string name="about_data_sources_body">Využití se čte ze stejného endpointu, který používají oficiální nástroje Codex (chatgpt.com/backend-api/wham/usage). Procenta, časy obnovení i tarif pocházejí přímo od OpenAI. Aplikace zobrazuje zbývající využití (100 % minus spotřeba) zaokrouhlené dolů a nikdy hodnoty neodhaduje ani nevymýšlí.</string>
+    <string name="about_limitations">Omezení</string>
+    <string name="about_limitations_body">Endpoint pro využití není zdokumentovaný a může se bez varování změnit nebo přestat fungovat. Aktualizace na pozadí závisí na správě napájení Androidu. Odpočty vycházejí z času obnovení z poslední aktualizace; limit se zobrazí jako obnovený až po potvrzení od OpenAI.</string>
+    <string name="about_auth">Přihlášení</string>
+    <string name="about_auth_body">Přihlášení využívá autorizaci zařízení OpenAI na auth.openai.com. Heslo a ověřovací kroky zpracovává OpenAI. Identifikátor OAuth klienta se nastavuje při sestavení aplikace; aktuální stav autorizace popisuje README.</string>
+    <string name="about_privacy_body">Aplikace komunikuje pouze s auth.openai.com a chatgpt.com přes HTTPS. Tokeny jsou šifrovány AES-GCM klíčem v Android Keystore, uloženy v soukromém úložišti bez zálohování a při odhlášení smazány. Žádný backend, analytika, reklamy, sledování ani hlášení pádů.</string>
+    <string name="about_links">Oficiální odkazy</string>
+    <string name="link_usage_dashboard">Přehled využití Codexu</string>
+    <string name="link_codex_plan">Codex s tarifem ChatGPT</string>
+    <string name="link_usage_limits">Limity využití ChatGPT a Codexu</string>
+    <string name="link_dot">Začínáme s Dot</string>
+    <string name="link_codex_source">Zdrojový kód Codexu</string>
+    <string name="about_licenses">Open-source licence</string>
+    <string name="about_licenses_note">Plné znění licence: apache.org/licenses/LICENSE-2.0</string>
+
+    <!-- Notifications -->
+    <string name="channel_usage">Upozornění na využití</string>
+    <string name="channel_usage_description">Upozornění na nízký, vyčerpaný a obnovený limit Codexu</string>
+    <string name="channel_account">Účet</string>
+    <string name="channel_account_description">Vypršení přihlášení</string>
+    <string name="notif_low_title">%1$s dochází</string>
+    <string name="notif_low_text">Zbývá %1$d %%.</string>
+    <string name="notif_exhausted_title">%1$s vyčerpán</string>
+    <string name="notif_exhausted_text">Do obnovení limitu nezbývá žádné využití.</string>
+    <string name="notif_reset_title">%1$s obnoven</string>
+    <string name="notif_reset_text">OpenAI hlásí nové období limitu.</string>
+    <string name="notif_auth_title">Přihlášení vypršelo</string>
+    <string name="notif_auth_text">Otevřete Codex Usage a přihlaste se znovu.</string>
+</resources>
