@@ -1,0 +1,8 @@
+{
+  "rate_limit": {
+    "secondary_window": { "limit_window_seconds": 18000, "used_percent": "30", "reset_at": "1765375200" },
+    "primary_window": { "reset_at": 1765668360, "used_percent": 50, "limit_window_seconds": 604800 },
+    "limit_reached": false
+  },
+  "plan_type": "team"
+}

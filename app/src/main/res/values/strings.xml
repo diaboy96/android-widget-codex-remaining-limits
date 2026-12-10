@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Codex Usage</string>
+    <string name="widget_name" translatable="false">Codex Usage</string>
+    <string name="widget_description">Remaining Codex 5-hour and weekly usage</string>
+    <string name="widget_title">Codex usage</string>
+    <string name="widget_title_short">Codex</string>
+    <string name="preview_value_a" translatable="false">78%</string>
+    <string name="preview_value_b" translatable="false">36%</string>
+
+    <!-- Usage windows -->
+    <string name="window_five_hour">5-hour limit</string>
+    <string name="window_weekly">Weekly limit</string>
+    <string name="window_daily">Daily limit</string>
+    <string name="window_monthly">Monthly limit</string>
+    <string name="window_unknown">Usage limit</string>
+    <string name="window_short_five_hour">5h</string>
+    <string name="window_short_weekly">Week</string>
+    <plurals name="window_hours">
+        <item quantity="one">%d-hour limit</item>
+        <item quantity="other">%d-hour limit</item>
+    </plurals>
+    <plurals name="window_days">
+        <item quantity="one">%d-day limit</item>
+        <item quantity="other">%d-day limit</item>
+    </plurals>
+    <string name="bucket_with_window">%1$s · %2$s</string>
+
+    <!-- Values and states -->
+    <string name="percent_value">%1$d%%</string>
+    <string name="percent_below_one">&lt;1%</string>
+    <string name="percent_remaining_value">%1$d%% remaining</string>
+    <string name="remaining_suffix">remaining</string>
+    <string name="cd_remaining">%1$s remaining</string>
+    <string name="status_exhausted">Exhausted</string>
+    <string name="level_low">Low</string>
+    <string name="status_not_in_plan">Not in plan</string>
+    <string name="status_not_in_plan_detail">The server does not report this limit for your plan.</string>
+    <string name="status_unavailable">Not available</string>
+    <string name="status_unavailable_detail">The server did not report this value.</string>
+    <string name="status_unlimited">Unlimited</string>
+    <string name="plan_unknown">Unknown plan</string>
+
+    <!-- Time -->
+    <string name="reset_in">Reset in %1$s</string>
+    <string name="reset_at">Resets %1$s</string>
+    <string name="reset_pending">Reset due · awaiting update</string>
+    <string name="reset_unknown">Reset time unknown</string>
+    <string name="reset_pending_banner">A limit has reached its reset time. New values appear after the next successful refresh.</string>
+    <string name="duration_days">%1$dd</string>
+    <string name="duration_hours">%1$dh</string>
+    <string name="duration_days_hours">%1$dd %2$dh</string>
+    <string name="duration_hours_minutes">%1$dh %2$dm</string>
+    <string name="duration_minutes">%1$dm</string>
+    <string name="duration_less_than_minute">&lt;1m</string>
+    <plurals name="spoken_days">
+        <item quantity="one">%d day</item>
+        <item quantity="other">%d days</item>
+    </plurals>
+    <plurals name="spoken_hours">
+        <item quantity="one">%d hour</item>
+        <item quantity="other">%d hours</item>
+    </plurals>
+    <plurals name="spoken_minutes">
+        <item quantity="one">%d minute</item>
+        <item quantity="other">%d minutes</item>
+    </plurals>
+    <string name="updated_at">Updated %1$s</string>
+    <string name="never">Never</string>
+    <plurals name="minutes_value">
+        <item quantity="one">%d minute</item>
+        <item quantity="other">%d minutes</item>
+    </plurals>
+
+    <!-- Sync states -->
+    <string name="state_refreshing">Refreshing…</string>
+    <string name="state_stale">Stale</string>
+    <string name="state_stale_detail">This data may be out of date. Pull down to refresh.</string>
+    <string name="state_offline">Offline</string>
+    <string name="state_update_failed">Update failed</string>
+    <string name="state_signed_out_short">Sign in needed</string>
+    <string name="showing_last_data">Showing the last saved data.</string>
+    <string name="sync_success">Usage updated</string>
+    <string name="sync_up_to_date">Already up to date</string>
+
+    <!-- Errors -->
+    <string name="error_offline">No internet connection.</string>
+    <string name="error_timeout">The request timed out. Check your connection and try again.</string>
+    <string name="error_tls">A secure connection to OpenAI could not be established.</string>
+    <string name="error_session_expired">Your session has expired. Sign in again.</string>
+    <string name="error_forbidden">Access denied (HTTP 403). Your account or workspace may not include Codex.</string>
+    <string name="error_not_found">Usage data was not found (HTTP 404). The unofficial interface may have changed.</string>
+    <string name="error_rate_limited">Too many requests. The app will wait before trying again.</string>
+    <string name="error_server">OpenAI service error (HTTP %1$d). The app will retry later.</string>
+    <string name="error_http">Unexpected server response (HTTP %1$d).</string>
+    <string name="error_schema">The usage response had an unexpected format. The unofficial interface may have changed.</string>
+    <string name="error_secure_storage">Secure storage on this device could not be read, so saved sign-in data was removed. Please sign in again.</string>
+    <string name="error_not_signed_in">You are not signed in.</string>
+    <string name="error_blocked">A request to an unexpected address was blocked.</string>
+    <string name="error_unknown">Something went wrong. Try again later.</string>
+    <string name="storage_error_title">Sign-in data reset</string>
+
+    <!-- Widget -->
+    <string name="widget_loading">Loading…</string>
+    <string name="widget_loading_usage">Loading usage…</string>
+    <string name="widget_not_configured">Sign-in is not available in this build</string>
+    <string name="widget_signed_out">Sign in to show your usage</string>
+    <string name="widget_session_expired">Session expired</string>
+    <string name="widget_sign_in_again">Tap to sign in again</string>
+    <string name="widget_open_app">Tap to open Codex Usage</string>
+    <string name="widget_no_data">No usage data yet</string>
+    <string name="widget_tap_refresh">Tap refresh to load</string>
+
+    <!-- Actions -->
+    <string name="action_refresh">Refresh</string>
+    <string name="action_back">Back</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_retry">Try again</string>
+    <string name="action_ok">OK</string>
+    <string name="action_sign_out">Sign out</string>
+    <string name="action_remove_account">Remove account</string>
+
+    <!-- Dashboard -->
+    <string name="signed_in_as">Signed in as %1$s</string>
+    <string name="workspace_id">Account %1$s</string>
+    <string name="no_data_yet">No usage data yet. Pull down to refresh.</string>
+    <string name="dot_title">Dot</string>
+    <string name="additional_limits">Additional limits</string>
+    <string name="account_allowances">Credits and account status</string>
+    <string name="credits">Credits</string>
+    <string name="credits_none">None</string>
+    <string name="reset_credits">Banked resets available</string>
+    <string name="spend_limit">Workspace spend limit</string>
+    <string name="spend_limit_reached">The workspace spend limit has been reached.</string>
+    <string name="reached_rate_limit">A usage limit has been reached.</string>
+    <string name="reached_credits_depleted">Workspace credits are depleted.</string>
+    <string name="reached_workspace_limit">The workspace usage limit has been reached.</string>
+    <string name="reached_generic">A limit has been reached.</string>
+    <string name="last_successful_refresh">Last successful refresh</string>
+    <string name="last_attempt">Last attempt</string>
+    <string name="sync_interval">Background refresh</string>
+    <string name="open_official_dashboard">Open the official usage page</string>
+    <string name="signed_out_title">Sign in</string>
+    <string name="signed_out_body">Sign in with your ChatGPT account to show your remaining Codex usage. Sign-in happens on the official OpenAI website.</string>
+    <string name="session_expired_title">Session expired</string>
+    <string name="session_expired_body">OpenAI ended this session, for example after a password change or sign-out elsewhere. Sign in again to continue.</string>
+    <string name="sign_in_again">Sign in again</string>
+    <string name="not_configured_title">Sign-in unavailable</string>
+    <string name="not_configured_body">This build has no OAuth client configured, so it cannot sign in to OpenAI. OpenAI has not published a client registration that permits third-party apps to read Codex usage. See README and docs/API.md for details.</string>
+    <string name="not_signed_in">Not signed in</string>
+
+    <!-- Sign-in -->
+    <string name="sign_in_title">Sign in with ChatGPT</string>
+    <string name="sign_in_intro">You approve access on the official OpenAI website. This app never sees your password.</string>
+    <string name="sign_in_steps">1. Tap Start sign-in to get a one-time code.\n2. Open the OpenAI page and sign in, including any verification step.\n3. Enter the code shown here.\n4. Return to this app; it continues automatically.</string>
+    <string name="sign_in_privacy">The app only reads your usage limits. It cannot send prompts, run tasks, buy credits or change account settings.</string>
+    <string name="device_auth_enable_title">If sign-in is rejected</string>
+    <string name="device_auth_enable_body">Device code sign-in may need to be enabled first: in ChatGPT, open Settings → Security and turn on device code authorization for Codex. Workspace members may need their admin to allow it in workspace permissions.</string>
+    <string name="sign_in_start">Start sign-in</string>
+    <string name="sign_in_requesting">Requesting a sign-in code…</string>
+    <string name="sign_in_finishing">Finishing sign-in…</string>
+    <string name="sign_in_step_open">Open the OpenAI sign-in page and sign in:</string>
+    <string name="sign_in_open_page">Open sign-in page</string>
+    <string name="sign_in_step_code">Then enter this one-time code:</string>
+    <string name="sign_in_code_label">Sign-in code</string>
+    <string name="sign_in_copy_code">Copy code</string>
+    <string name="sign_in_code_warning">Only enter this code if you started signing in from this app. Never share it with anyone.</string>
+    <string name="sign_in_waiting">Waiting for approval…</string>
+    <string name="sign_in_expires_in">Code expires in %1$s</string>
+    <string name="sign_in_failed">Sign-in failed</string>
+    <string name="open_security_settings">Open ChatGPT security settings</string>
+    <string name="login_error_device_disabled">Device code sign-in is not available for this account or client. Enable device code authorization in ChatGPT security settings and try again.</string>
+    <string name="login_error_expired">The code expired before it was approved. Start again to get a new code.</string>
+    <string name="login_error_network">Could not reach OpenAI. Check your internet connection.</string>
+    <string name="login_error_rate_limited">Too many attempts. Wait a few minutes and try again.</string>
+    <string name="login_error_server">OpenAI\'s sign-in service is temporarily unavailable.</string>
+    <string name="login_error_rejected">OpenAI rejected the sign-in request.</string>
+    <string name="login_error_invalid">OpenAI returned an unexpected sign-in response.</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_sync">Synchronization</string>
+    <string name="settings_sync_hint">Android may delay background refreshes to save battery, so updates can arrive later than the selected interval.</string>
+    <string name="settings_appearance">Appearance</string>
+    <string name="settings_app_theme">App theme</string>
+    <string name="settings_widget_theme">Widget theme</string>
+    <string name="settings_widget_dynamic_hint">Wallpaper colors are used only with the System default widget theme.</string>
+    <string name="theme_system">System default</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="settings_dynamic_color">Use wallpaper colors</string>
+    <string name="settings_show_additional">Show additional limits</string>
+    <string name="settings_show_dot">Show Dot information</string>
+    <string name="settings_show_dot_hint">Dot is shown only if OpenAI reports a separate, measurable Dot limit.</string>
+    <string name="settings_widget">Widget</string>
+    <string name="settings_widget_dynamic">Widget uses wallpaper colors</string>
+    <string name="settings_widget_additional">Show additional limits on large widgets</string>
+    <string name="settings_widget_hint">Resize the widget to 4×4 or larger to see additional limits.</string>
+    <string name="settings_notifications">Notifications</string>
+    <string name="settings_notifications_enable">Enable notifications</string>
+    <string name="settings_notifications_denied">Notification permission was denied. You can allow it in Android settings.</string>
+    <string name="settings_notify_five_hour">5-hour limit alerts</string>
+    <string name="settings_notify_weekly">Weekly limit alerts</string>
+    <string name="settings_notify_reset">Notify when a limit resets</string>
+    <string name="settings_notify_auth">Notify when sign-in expires</string>
+    <string name="settings_thresholds">Alert when remaining usage drops to</string>
+    <string name="settings_thresholds_hint">Each threshold alerts once per limit period. 0% means the allowance is exhausted.</string>
+    <string name="settings_account">Account</string>
+    <string name="account_email">Email</string>
+    <string name="account_plan">Plan</string>
+    <string name="settings_privacy">Privacy and security</string>
+    <string name="privacy_summary">Data goes only between this device and OpenAI. Sign-in data is encrypted with a hardware-backed key and excluded from backups. No analytics, ads or tracking.</string>
+    <string name="app_version">Version</string>
+    <string name="sign_out_confirm_title">Sign out?</string>
+    <string name="sign_out_confirm_body">The app will revoke its session where possible and delete all saved sign-in and usage data from this device.</string>
+
+    <!-- About -->
+    <string name="about_title">About</string>
+    <string name="about_unofficial">Codex Usage is an unofficial, independent app. It is not made, endorsed or supported by OpenAI. ChatGPT and Codex are trademarks of OpenAI.</string>
+    <string name="about_data_sources">Where the data comes from</string>
+    <string name="about_data_sources_body">Usage is read from the same endpoint the official Codex tools use (chatgpt.com/backend-api/wham/usage). Percentages, reset times and plan come straight from OpenAI. The app shows remaining usage (100% minus used), rounded down, and never estimates or invents values.</string>
+    <string name="about_limitations">Limitations</string>
+    <string name="about_limitations_body">The usage endpoint is undocumented and may change or stop working without notice. Background refresh depends on Android power management. Countdowns use the reset time from the last refresh; a limit is shown as reset only after OpenAI confirms it.</string>
+    <string name="about_auth">Sign-in</string>
+    <string name="about_auth_body">Sign-in uses OpenAI\'s device authorization flow on auth.openai.com. Your password and verification steps are handled by OpenAI. The OAuth client identifier is set when the app is built; see the README for the current authorization status.</string>
+    <string name="about_privacy_body">The app talks only to auth.openai.com and chatgpt.com over HTTPS. Tokens are encrypted with AES-GCM using a key in the Android Keystore, kept in private no-backup storage, and erased on sign-out. There is no backend, analytics, advertising, tracking or crash reporting.</string>
+    <string name="about_links">Official links</string>
+    <string name="link_usage_dashboard">Codex usage dashboard</string>
+    <string name="link_codex_plan">Using Codex with your ChatGPT plan</string>
+    <string name="link_usage_limits">ChatGPT and Codex usage limits</string>
+    <string name="link_dot">Getting started with your dot</string>
+    <string name="link_codex_source">Codex source code</string>
+    <string name="about_licenses">Open-source licenses</string>
+    <string name="about_licenses_note">Full license texts: apache.org/licenses/LICENSE-2.0</string>
+
+    <!-- Notifications -->
+    <string name="channel_usage">Usage alerts</string>
+    <string name="channel_usage_description">Low, exhausted and reset alerts for your Codex limits</string>
+    <string name="channel_account">Account</string>
+    <string name="channel_account_description">Sign-in expiration</string>
+    <string name="notif_low_title">%1$s running low</string>
+    <string name="notif_low_text">%1$d%% remaining.</string>
+    <string name="notif_exhausted_title">%1$s exhausted</string>
+    <string name="notif_exhausted_text">No usage remaining until the limit resets.</string>
+    <string name="notif_reset_title">%1$s reset</string>
+    <string name="notif_reset_text">OpenAI reports a new limit period.</string>
+    <string name="notif_auth_title">Sign-in expired</string>
+    <string name="notif_auth_text">Open Codex Usage to sign in again.</string>
+</resources>

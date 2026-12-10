@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Static picker preview for Android 8–11. Bars are illustrative, not account data. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="144dp"
+    android:viewportWidth="250"
+    android:viewportHeight="180">
+    <path android:fillColor="#FF161B22" android:pathData="M24,0 h202 a24,24 0 0 1 24,24 v132 a24,24 0 0 1 -24,24 h-202 a24,24 0 0 1 -24,-24 v-132 a24,24 0 0 1 24,-24 Z" />
+    <path android:fillColor="#FFA3ACB9" android:pathData="M18,20 h70 v6 h-70 Z" />
+    <path android:fillColor="#FFF3F4F6" android:pathData="M18,46 h60 v8 h-60 Z" />
+    <path android:fillColor="#FF2A313A" android:pathData="M18,62 h214 a3,3 0 0 1 0,6 h-214 a3,3 0 0 1 0,-6 Z" />
+    <path android:fillColor="#FF3DD68C" android:pathData="M18,62 h160 a3,3 0 0 1 0,6 h-160 a3,3 0 0 1 0,-6 Z" />
+    <path android:fillColor="#FFF3F4F6" android:pathData="M18,98 h60 v8 h-60 Z" />
+    <path android:fillColor="#FF2A313A" android:pathData="M18,114 h214 a3,3 0 0 1 0,6 h-214 a3,3 0 0 1 0,-6 Z" />
+    <path android:fillColor="#FFF5A524" android:pathData="M18,114 h80 a3,3 0 0 1 0,6 h-80 a3,3 0 0 1 0,-6 Z" />
+    <path android:fillColor="#FFA3ACB9" android:pathData="M18,152 h90 v6 h-90 Z" />
+</vector>

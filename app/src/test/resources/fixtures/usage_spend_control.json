@@ -1,0 +1,12 @@
+{
+  "plan_type": "business",
+  "rate_limit": null,
+  "spend_control": {
+    "reached": true,
+    "individual_limit": {
+      "source": "workspace", "unit": "credit", "limit": "100", "used": "100", "remaining": "0",
+      "used_percent": 100, "remaining_percent": 0, "reset_after_seconds": 3600, "reset_at": 1765369800
+    }
+  },
+  "rate_limit_reached_type": { "type": "workspace_member_usage_limit_reached" }
+}

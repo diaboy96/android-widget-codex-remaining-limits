@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="brand_background">#FF0F1720</color>
+    <color name="widget_surface_light">#FFF7F9FB</color>
+    <color name="widget_surface_dark">#FF161B22</color>
+    <color name="widget_surface_system">#FFF7F9FB</color>
+    <color name="widget_text_dark">#FFF3F4F6</color>
+    <color name="widget_muted_dark">#FFA3ACB9</color>
+    <color name="widget_track_dark">#FF2A313A</color>
+    <color name="level_good">#FF3DD68C</color>
+    <color name="level_warn">#FFF5A524</color>
+</resources>
