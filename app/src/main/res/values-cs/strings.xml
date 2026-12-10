@@ -114,7 +114,7 @@
     <string name="widget_signed_out">Přihlaste se a zobrazte si využití</string>
     <string name="widget_session_expired">Přihlášení vypršelo</string>
     <string name="widget_sign_in_again">Klepnutím se znovu přihlásíte</string>
-    <string name="widget_open_app">Klepnutím otevřete Codex Usage</string>
+    <string name="widget_open_app">Klepnutím otevřete Usage widget for Codex</string>
     <string name="widget_no_data">Zatím žádná data</string>
     <string name="widget_tap_refresh">Klepnutím na Obnovit načtete data</string>
 
@@ -151,7 +151,7 @@
     <string name="session_expired_body">OpenAI tuto relaci ukončilo, například po změně hesla nebo odhlášení jinde. Pro pokračování se přihlaste znovu.</string>
     <string name="sign_in_again">Přihlásit znovu</string>
     <string name="not_configured_title">Zařízení není podporováno</string>
-    <string name="not_configured_body">Codex Usage spouští v telefonu oficiální Codex App Server, který vyžaduje 64bitový procesor ARM (arm64-v8a).</string>
+    <string name="not_configured_body">Usage widget for Codex spouští v telefonu oficiální Codex App Server, který vyžaduje 64bitový procesor ARM (arm64-v8a).</string>
     <string name="not_signed_in">Nepřihlášeno</string>
 
     <!-- Sign-in -->
@@ -232,7 +232,7 @@
     <string name="notif_reset_title">%1$s obnoven</string>
     <string name="notif_reset_text">OpenAI hlásí nové období limitu.</string>
     <string name="notif_auth_title">Přihlášení vypršelo</string>
-    <string name="notif_auth_text">Otevřete Codex Usage a přihlaste se znovu.</string>
+    <string name="notif_auth_text">Otevřete Usage widget for Codex a přihlaste se znovu.</string>
     <string name="miui_autostart_title">Povolit aktualizace na pozadí</string>
     <string name="miui_autostart_body">Tento telefon blokuje úlohy na pozadí aplikacím bez „Automatického spuštění“. Bez něj se widget aktualizuje zhruba každých 30 minut a po klepnutí; po povolení každých 15 minut.</string>
     <string name="miui_autostart_action">Otevřít nastavení automatického spuštění</string>

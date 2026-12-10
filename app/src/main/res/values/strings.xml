@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">Codex Usage</string>
-    <string name="widget_name" translatable="false">Codex Usage</string>
+    <string name="app_name" translatable="false">Usage widget for Codex</string>
+    <string name="widget_name" translatable="false">Usage widget for Codex</string>
     <string name="widget_description">Remaining Codex 5-hour and weekly usage</string>
     <string name="widget_title">Codex usage</string>
     <string name="widget_title_short">Codex</string>
@@ -107,7 +107,7 @@
     <string name="widget_signed_out">Sign in to show your usage</string>
     <string name="widget_session_expired">Session expired</string>
     <string name="widget_sign_in_again">Tap to sign in again</string>
-    <string name="widget_open_app">Tap to open Codex Usage</string>
+    <string name="widget_open_app">Tap to open Usage widget for Codex</string>
     <string name="widget_no_data">No usage data yet</string>
     <string name="widget_tap_refresh">Tap refresh to load</string>
 
@@ -144,7 +144,7 @@
     <string name="session_expired_body">OpenAI ended this session, for example after a password change or sign-out elsewhere. Sign in again to continue.</string>
     <string name="sign_in_again">Sign in again</string>
     <string name="not_configured_title">Device not supported</string>
-    <string name="not_configured_body">Codex Usage runs the official Codex App Server on the phone, which needs a 64-bit ARM (arm64-v8a) processor.</string>
+    <string name="not_configured_body">Usage widget for Codex runs the official Codex App Server on the phone, which needs a 64-bit ARM (arm64-v8a) processor.</string>
     <string name="not_signed_in">Not signed in</string>
 
     <!-- Sign-in -->
@@ -225,7 +225,7 @@
     <string name="notif_reset_title">%1$s reset</string>
     <string name="notif_reset_text">OpenAI reports a new limit period.</string>
     <string name="notif_auth_title">Sign-in expired</string>
-    <string name="notif_auth_text">Open Codex Usage to sign in again.</string>
+    <string name="notif_auth_text">Open Usage widget for Codex to sign in again.</string>
     <string name="miui_autostart_title">Allow background refresh</string>
     <string name="miui_autostart_body">This phone blocks background jobs for apps without “Autostart”. Without it the widget still refreshes about every 30 minutes and on tap; enable Autostart for refreshes every 15 minutes.</string>
     <string name="miui_autostart_action">Open Autostart settings</string>
