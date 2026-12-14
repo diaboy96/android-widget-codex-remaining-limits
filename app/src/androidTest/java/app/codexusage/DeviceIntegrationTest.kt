@@ -1,6 +1,9 @@
 package app.codexusage
 
 import android.appwidget.AppWidgetManager
+import android.os.Build
+import android.widget.FrameLayout
+import android.widget.RemoteViews
 import android.content.ComponentName
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
@@ -60,6 +63,14 @@ class DeviceIntegrationTest {
     fun widgetIsOfferedInPicker() {
         val providers = AppWidgetManager.getInstance(context).installedProviders
         val ours = ComponentName(context, UsageWidgetReceiver::class.java)
-        assertTrue(providers.any { it.provider == ours })
+        val provider = providers.single { it.provider == ours }
+        assertTrue(provider.loadPreviewImage(context, 0) != null)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            val preview = RemoteViews(ours.packageName, provider.previewLayout)
+            val host = FrameLayout(context)
+            androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().runOnMainSync {
+                preview.apply(context, host)
+            }
+        }
     }
 }

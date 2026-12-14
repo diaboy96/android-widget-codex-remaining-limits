@@ -1,3 +1,13 @@
+# Usage widget for Codex 1.0.1
+
+- The Android widget picker now renders the example with both usage bars.
+- Narrow 2×2 widgets show both reset countdowns when there is enough height for the selected font size.
+- The collapsed status notification shows both remaining percentages on one line. Expand it to see the progress bars and reset countdowns.
+
+This update uses version code 2. Install the signed APK over 1.0.0 to keep your sign-in, widgets and settings.
+
+---
+
 # Usage widget for Codex 1.0.0
 
 First public release: an unofficial Android app and home screen widget that shows the remaining

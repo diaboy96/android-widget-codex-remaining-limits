@@ -43,16 +43,14 @@
         android:layout_height="6dp"
         android:layout_marginTop="6dp"
         android:background="@drawable/preview_track"
+        android:baselineAligned="false"
+        android:weightSum="100"
         android:orientation="horizontal">
-        <View
+        <FrameLayout
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="78"
             android:background="@drawable/preview_fill_good" />
-        <View
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="22" />
     </LinearLayout>
 
     <LinearLayout
@@ -81,15 +79,13 @@
         android:layout_height="6dp"
         android:layout_marginTop="6dp"
         android:background="@drawable/preview_track"
+        android:baselineAligned="false"
+        android:weightSum="100"
         android:orientation="horizontal">
-        <View
+        <FrameLayout
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="36"
             android:background="@drawable/preview_fill_warn" />
-        <View
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="64" />
     </LinearLayout>
 </LinearLayout>

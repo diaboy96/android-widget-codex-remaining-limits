@@ -159,6 +159,7 @@ class WidgetResizeDeviceTest {
             "4x1_row" to (250f to 50f),
             "2x1_row" to (110f to 50f),
             "2x2_compact" to (110f to 110f),
+            "2x2_pixel" to (179f to 154f),
             "4x2_horizontal" to (250f to 110f),
             "4x4_large" to (250f to 260f),
             "5x3_wide" to (320f to 180f),
@@ -178,6 +179,8 @@ class WidgetResizeDeviceTest {
             val five = res.getString(R.string.window_five_hour)
             assertTrue("4x3: " + seen["4x3_detailed"], seen.getValue("4x3_detailed").contains(five))
             assertTrue("4x1: " + seen["4x1_row"], !seen.getValue("4x1_row").contains(resetPrefix) && !seen.getValue("4x1_row").contains(resetShort))
+            val pixelCountdowns = seen.getValue("2x2_pixel").split('|').count { it.startsWith(resetShort) }
+            if (154f / res.configuration.fontScale >= 130f) assertTrue("2x2: " + seen["2x2_pixel"], pixelCountdowns == 2)
             assertTrue("4x2: " + seen["4x2_horizontal"], seen.getValue("4x2_horizontal").contains(resetShort))
             assertTrue("4x4: " + seen["4x4_large"], seen.getValue("4x4_large").contains(title))
         }

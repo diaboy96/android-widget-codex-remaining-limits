@@ -36,6 +36,7 @@ class NotificationDeviceTest {
     fun cleanUp() {
         notifier.cancelStatus()
         manager.cancel(102)
+        manager.cancel(122)
     }
 
     private fun active(id: Int) = manager.activeNotifications.firstOrNull { it.id == id }
@@ -43,7 +44,7 @@ class NotificationDeviceTest {
     /**
      * Full reset path without waiting for a real reset: two fabricated snapshots (before / after a
      * new window period with lower usage) go through the real ThresholdEvaluator, and the resulting
-     * alerts are posted by the real notifier on the sound channel. The weekly one stays visible.
+     * alerts are posted by the real notifier on the sound channel.
      */
     @Test
     fun confirmedResetPostsNotificationWithSound() {
@@ -66,6 +67,7 @@ class NotificationDeviceTest {
         assertTrue(app.codexusage.notify.ThresholdEvaluator.evaluate(before, after, settings, state).first.isEmpty())
         notifier.resetSound = true
         notifier.post(alerts)
+        kotlinx.coroutines.runBlocking { (context.applicationContext as CodexUsageApp).container.refreshDisplays() }
         Thread.sleep(800)
         for (id in listOf(102, 122)) {
             val posted = active(id)

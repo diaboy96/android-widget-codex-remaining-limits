@@ -151,7 +151,9 @@ fun WidgetContent(model: WidgetModel, settings: AppSettings) {
             Header(model, palette, layout, statusInHeader = !roomy)
             if (model.status == WidgetStatus.CONTENT) {
                 when (layout) {
-                    WidgetLayout.COMPACT -> CompactBody(model, palette, contentWidth)
+                    WidgetLayout.COMPACT -> CompactBody(
+                        model, palette, contentWidth, countdown = size.height / fontScale.coerceAtLeast(1f) >= 130.dp,
+                    )
                     WidgetLayout.HORIZONTAL -> HorizontalBody(model, palette, contentWidth)
                     WidgetLayout.DETAILED -> DetailedBody(model, palette, contentWidth, extras = 0, footer = roomy)
                     WidgetLayout.LARGE -> DetailedBody(model, palette, contentWidth, extras = WidgetLayout.extraRowsThatFit(size, fontScale))
@@ -432,11 +434,11 @@ private fun app.codexusage.data.SyncErrorCode.isConnectivity() =
     this == app.codexusage.data.SyncErrorCode.OFFLINE || this == app.codexusage.data.SyncErrorCode.TIMEOUT
 
 @Composable
-private fun ColumnScope.CompactBody(model: WidgetModel, palette: WidgetPalette, width: Dp) {
+private fun ColumnScope.CompactBody(model: WidgetModel, palette: WidgetPalette, width: Dp, countdown: Boolean) {
     Spacer(GlanceModifier.height(2.dp))
-    LimitBlock(model.fiveHour, palette, width, short = true, countdown = false, valueSize = 12f, labelSize = 12f)
+    LimitBlock(model.fiveHour, palette, width, short = true, countdown = countdown, valueSize = 12f, labelSize = 12f)
     Spacer(GlanceModifier.height(4.dp))
-    LimitBlock(model.weekly, palette, width, short = true, countdown = false, valueSize = 12f, labelSize = 12f)
+    LimitBlock(model.weekly, palette, width, short = true, countdown = countdown, valueSize = 12f, labelSize = 12f)
     Spacer(GlanceModifier.defaultWeight())
 }
 

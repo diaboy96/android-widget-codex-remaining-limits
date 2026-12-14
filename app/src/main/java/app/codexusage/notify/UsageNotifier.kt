@@ -143,11 +143,13 @@ class UsageNotifier(private val context: Context) : AlertSink {
             app.codexusage.ui.UsageText.shortWindowLabel(context, row.windowKind, row.windowSeconds) + " " +
                 app.codexusage.ui.UsageText.value(context, row)
         }
+        val collapsed = android.widget.RemoteViews(context.packageName, R.layout.notification_status_compact)
+        collapsed.setTextViewText(R.id.status_summary, summary)
         val notification = NotificationCompat.Builder(context, CHANNEL_STATUS)
             .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle(context.getString(R.string.widget_title))
             .setContentText(summary)
-            .setCustomContentView(views)
+            .setCustomContentView(collapsed)
             .setCustomBigContentView(views)
             .setStyle(NotificationCompat.DecoratedCustomViewStyle())
             .setContentIntent(openApp())

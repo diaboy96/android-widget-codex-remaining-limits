@@ -88,6 +88,17 @@ class WidgetRenderTest {
         provideComposable { WidgetContent(model(settings = settings), settings) }
         onNode(hasTextEqualTo("5h")).assertExists()
         onNode(hasTextEqualTo("Week")).assertExists()
+        onNode(hasText("↻")).assertDoesNotExist()
+    }
+
+    @Test
+    fun tallCompactShowsBothCountdowns() = runGlanceAppWidgetUnitTest {
+        setAppWidgetSize(DpSize(179.dp, 154.dp))
+        setContext(context)
+        val settings = AppSettings()
+        provideComposable { WidgetContent(model(settings = settings), settings) }
+        onNode(hasTextEqualTo("↻ 2h")).assertExists()
+        onNode(hasTextEqualTo("↻ 3d 11h")).assertExists()
     }
 
     @Test

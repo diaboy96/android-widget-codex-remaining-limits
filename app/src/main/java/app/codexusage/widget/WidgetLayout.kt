@@ -8,7 +8,7 @@ enum class WidgetLayout {
     /** 4×1, 2×1 and other one-row heights: both percentages in a single line. */
     ROW,
 
-    /** 2×2 and other narrow sizes: percentages and bars only. */
+    /** 2×2 and other narrow sizes: stacked short labels and bars, with countdowns when tall enough. */
     COMPACT,
 
     /** 4×2: the two limits side by side. */
